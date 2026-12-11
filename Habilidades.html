@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habilidades Pokémon | PokéEnciclopedia</title>
+    <style>
+        :root {
+            --bg-main: #0c0f14;
+            --bg-card: #151a22;
+            --bg-elevated: #1d2430;
+            --accent-red: #ef5350;
+            --accent-gold: #ffcb05;
+            --accent-blue: #3b4cca;
+            --text-main: #f4f6f9;
+            --text-muted: #b0b8c5;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
+                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12, 15, 20, 0.95);
+            border-bottom: var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0c0f14;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            margin-bottom: 0.6rem;
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            border: var(--border-gold);
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 1.1rem 1.25rem;
+        }
+
+        .info-box h3 {
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+            color: var(--text-main);
+        }
+
+        .info-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem 0.9rem;
+            border-bottom: var(--border-subtle);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PokéEnciclopedia</a>
+                <span>Habilidades en Combate y Exploración</span>
+            </div>
+            <nav class="nav-strip" aria-label="Secciones Pokémon">
+                <a href="index.html" class="nav-link">1. Inicio</a>
+                <a href="tipos.html" class="nav-link">2. Tipos</a>
+                <a href="habilidades.html" class="nav-link active">3. Habilidades</a>
+                <a href="regiones.html" class="nav-link">4. Regiones</a>
+                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
+                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
+                <a href="historias.html" class="nav-link">7. Historias</a>
+                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
+                <a href="objetos.html" class="nav-link">9. Objetos</a>
+                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
+                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
+                <a href="glosario.html" class="nav-link">12. Glosario</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Mecánica Introducida en Rubí y Zafiro</span>
+                <h1>Habilidades de los Pokémon</h1>
+                <p class="lead">Las habilidades son rasgos pasivos propios de cada especie o individuo que alteran el combate, otorgan inmunidades, modifican estadísticas o generan efectos útiles al explorar el mapa.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Categorías Principales de Habilidades</h2>
+                <div class="grid-cards">
+                    <article class="card">
+                        <span class="badge-type">Inmunidad y Defensa</span>
+                        <h3>Anulación de Tipos o Daño</h3>
+                        <p>Permiten absorber ataques (como <em>Absorbe Agua</em>, <em>Absorbe Electricidad</em> o <em>Levitar</em> ante movimientos de tipo Tierra) o evitar estados alterados como parálisis, sueño o quemadura.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Clima y Campo</span>
+                        <h3>Control del Entorno</h3>
+                        <p>Al entrar al combate activan clima o campos como <em>Llovizna</em>, <em>Sequía</em>, <em>Chorro Arena</em>, <em>Nevada</em> o <em>Generador Eléctrico</em>, beneficiando a ciertos tipos y movimientos.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Potencia y Velocidad</span>
+                        <h3>Impulso Ofensivo</h3>
+                        <p>Aumentan el daño o la velocidad bajo condiciones concretas, como <em>Impulso</em>, <em>Adaptable</em>, <em>Agallas</em>, <em>Técnico</em> o <em>Potencia</em>.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Habilidades Ocultas</span>
+                        <h3>Variantes Especiales</h3>
+                        <p>Muchos Pokémon poseen una habilidad oculta alternativa que se obtiene en incursiones, crianza especial, eventos o mediante objetos como el <em>Parche Habilidad</em>.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Estados y Control</span>
+                        <h3>Alteración del Rival</h3>
+                        <p>Condicionan al oponente al entrar o recibir golpes, como <em>Intimidación</em>, <em>Cuerpo Llama</em>, <em>Punto Tóxico</em> o <em>Imán</em>.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Fuera de Combate</span>
+                        <h3>Utilidad en Exploración</h3>
+                        <p>Facilitan la crianza y captura al llevar al Pokémon en cabeza del equipo: reducen pasos para eclosionar huevos, atraen encuentros o modifican naturalezas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Reglas Clave y Mecánicas Avanzadas</h2>
+                <div class="info-list">
+                    <div class="info-box">
+                        <h3>Prioridad por Velocidad al Entrar</h3>
+                        <p>Cuando dos Pokémon con habilidades de entrada (como <em>Intimidación</em> o <em>Llovizna</em>) salen a la vez, se activa primero la del Pokémon con mayor Velocidad; el clima o campo del más lento prevalece sobre el del más rápido.</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Supresión e Intercambio</h3>
+                        <p>Movimientos como <em>Rayo Embriagador</em>, <em>Cambiador</em> o habilidades como <em>Gas Reactivo</em> anulan o alteran habilidades durante la batalla, algo clave para neutralizar amenazas.</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Habilidad Principal vs. Oculta</h3>
+                        <p>Si un Pokémon tiene dos habilidades normales, puedes alternar entre ellas con una <em>Cápsula Habilidad</em>; para desbloquear su habilidad oculta se requiere un método específico o <em>Parche Habilidad</em>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Catálogo Amplio de Habilidades Destacadas</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Habilidad</th>
+                                <th>Categoría</th>
+                                <th>Ejemplo Conocido</th>
+                                <th>Qué Hace en Combate y Exploración</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Levitar</strong></td>
+                                <td>Inmunidad y Defensa</td>
+                                <td>Gengar, Flygon, Rotom</td>
+                                <td>Hace inmune al Pokémon a los movimientos de tipo Tierra, <em>Arena Tumba</em>, <em>Púas</em> y <em>Red Viscosa</em>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Absorbe Agua</strong></td>
+                                <td>Inmunidad y Defensa</td>
+                                <td>Vaporeon, Quagsire, Lapras</td>
+                                <td>Anula los ataques de tipo Agua y recupera hasta un 25% de los PS máximos en su lugar.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Intimidación</strong></td>
+                                <td>Estados y Control</td>
+                                <td>Gyarados, Arcanine, Landorus</td>
+                                <td>Al entrar al combate baja en un nivel el Ataque físico de los rivales presentes.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Robustez</strong></td>
+                                <td>Inmunidad y Defensa</td>
+                                <td>Skarmory, Forretress, Roggenrola</td>
+                                <td>Evita ser debilitado de un solo golpe cuando tiene los PS al máximo y protege de movimientos KO instantáneo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Clorofila</strong></td>
+                                <td>Potencia y Velocidad</td>
+                                <td>Venusaur, Lilligant, Victreebel</td>
+                                <td>Duplica la Velocidad del Pokémon cuando el clima es soleado (<em>Día Soleado</em> o sol abrasador).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nado Rápido</strong></td>
+                                <td>Potencia y Velocidad</td>
+                                <td>Kingdra, Ludicolo, Floatzel</td>
+                                <td>Duplica la Velocidad del Pokémon cuando está lloviendo (<em>Danza Lluvia</em> o <em>Llovizna</em>).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Llovizna</strong></td>
+                                <td>Clima y Campo</td>
+                                <td>Pelipper, Politoed, Kyogre</td>
+                                <td>Invoca lluvia al entrar a batalla, potenciando movimientos de Agua y debilitando los de Fuego.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sequía</strong></td>
+                                <td>Clima y Campo</td>
+                                <td>Torkoal, Ninetales, Groudon</td>
+                                <td>Invoca sol intenso al entrar, potenciando ataques de Fuego y reduciendo el daño de Agua.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chorro Arena</strong></td>
+                                <td>Clima y Campo</td>
+                                <td>Tyranitar, Hippowdon, Gigalith</td>
+                                <td>Crea una tormenta de arena al entrar que daña cada turno a tipos no Roca, Tierra o Acero y sube la Def. Esp. de Roca.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Adaptable</strong></td>
+                                <td>Potencia y Velocidad</td>
+                                <td>Lucario, Crawdaunt, Porygon-Z</td>
+                                <td>Aumenta la bonificación STAB de x1.5 a x2 en los movimientos que comparten el tipo del usuario.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agallas</strong></td>
+                                <td>Potencia y Velocidad</td>
+                                <td>Machamp, Heracross, Swellow</td>
+                                <td>Aumenta el Ataque físico en un 50% cuando el Pokémon sufre un problema de estado (como quemadura o parálisis) y anula la bajada de Ataque por quemadura.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Técnico</strong></td>
+                                <td>Potencia y Velocidad</td>
+                                <td>Scizor, Breloom, Hitmontop</td>
+                                <td>Potencia en un 50% los movimientos cuya potencia base sea de 60 o menor.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cuerpo Llama</strong></td>
+                                <td>Estados y Control</td>
+                                <td>Chandelure, Volcarona, Arcanine</td>
+                                <td>Tiene un 30% de probabilidad de quemar al rival que lo golpee con contacto; fuera de combate reduce a la mitad los pasos para eclosionar huevos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mutatipo / Liberación</strong></td>
+                                <td>Habilidades Ocultas</td>
+                                <td>Kecleon, Greninja, Cinderace</td>
+                                <td>Cambia el tipo elemental del Pokémon al del movimiento que va a ejecutar (en sus mecánicas clásicas y de cada entrega).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Imán</strong></td>
+                                <td>Estados y Control</td>
+                                <td>Magnezone, Probopass</td>
+                                <td>Impide huir o cambiar a los rivales de tipo Acero; fuera de combate aumenta la probabilidad de encontrar Pokémon de tipo Acero.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sincronía</strong></td>
+                                <td>Fuera de Combate</td>
+                                <td>Alakazam, Espeon, Gardevoir</td>
+                                <td>Si el usuario sufre quemadura, parálisis o envenenamiento, contagia el mismo estado al rival; fuera de combate influye en la naturaleza de Pokémon salvajes (según generación).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> — PokéEnciclopedia · Sección 3: Habilidades</p>
+        </div>
+    </footer>
+</body>
+</html>

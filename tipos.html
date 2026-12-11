@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos y Efectividades | PokéEnciclopedia</title>
+    <style>
+        :root {
+            --bg-main: #0c0f14;
+            --bg-card: #151a22;
+            --bg-elevated: #1d2430;
+            --accent-red: #ef5350;
+            --accent-gold: #ffcb05;
+            --accent-blue: #3b4cca;
+            --text-main: #f4f6f9;
+            --text-muted: #b0b8c5;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
+                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12, 15, 20, 0.95);
+            border-bottom: var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0c0f14;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem 0.85rem;
+            border-bottom: var(--border-subtle);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .site-footer {
+            margin-top: 3rem;
+            padding: 1.75rem 0;
+            border-top: var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PokéEnciclopedia</a>
+                <span>Los 18 Tipos Elementales</span>
+            </div>
+            <nav class="nav-strip" aria-label="Secciones Pokémon">
+                <a href="index.html" class="nav-link">1. Inicio</a>
+                <a href="tipos.html" class="nav-link active">2. Tipos</a>
+                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
+                <a href="regiones.html" class="nav-link">4. Regiones</a>
+                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
+                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
+                <a href="historias.html" class="nav-link">7. Historias</a>
+                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
+                <a href="objetos.html" class="nav-link">9. Objetos</a>
+                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
+                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
+                <a href="glosario.html" class="nav-link">12. Glosario</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Tabla Completa de Efectividad</span>
+                <h1>Todos los Tipos Pokémon: Súper Eficaz, Eficaz, Poco Eficaz e Inmune</h1>
+                <p class="lead"><strong>Súper eficaz (x2)</strong>: hace el doble de daño. <strong>Eficaz / Normal (x1)</strong>: daño estándar contra los demás tipos no listados. <strong>Poco eficaz (x0.5)</strong>: hace la mitad de daño. <strong>Inmune (x0)</strong>: no causa daño.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Tabla de Efectividad Ofensiva de los 18 Tipos</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo Atacante</th>
+                                <th>Súper Eficaz (x2)</th>
+                                <th>Eficaz / Normal (x1)</th>
+                                <th>Poco Eficaz (x0.5)</th>
+                                <th>Inmune (x0)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Normal</strong></td>
+                                <td>Ninguno</td>
+                                <td>Normal, Fuego, Agua, Planta, Eléctrico, Hielo, Lucha, Veneno, Tierra, Volador, Psíquico, Bicho, Dragón, Siniestro, Hada</td>
+                                <td>Roca, Acero</td>
+                                <td>Fantasma</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fuego</strong></td>
+                                <td>Planta, Hielo, Bicho, Acero</td>
+                                <td>Normal, Eléctrico, Lucha, Veneno, Tierra, Volador, Psíquico, Fantasma, Siniestro, Hada</td>
+                                <td>Fuego, Agua, Roca, Dragón</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agua</strong></td>
+                                <td>Fuego, Tierra, Roca</td>
+                                <td>Normal, Eléctrico, Hielo, Lucha, Veneno, Volador, Psíquico, Bicho, Fantasma, Siniestro, Acero, Hada</td>
+                                <td>Agua, Planta, Dragón</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Planta</strong></td>
+                                <td>Agua, Tierra, Roca</td>
+                                <td>Normal, Eléctrico, Hielo, Lucha, Psíquico, Fantasma, Siniestro, Hada</td>
+                                <td>Fuego, Planta, Veneno, Volador, Bicho, Dragón, Acero</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Eléctrico</strong></td>
+                                <td>Agua, Volador</td>
+                                <td>Normal, Fuego, Hielo, Lucha, Veneno, Psíquico, Bicho, Fantasma, Siniestro, Acero, Hada</td>
+                                <td>Planta, Eléctrico, Dragón</td>
+                                <td>Tierra</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hielo</strong></td>
+                                <td>Planta, Tierra, Volador, Dragón</td>
+                                <td>Normal, Eléctrico, Lucha, Veneno, Psíquico, Bicho, Fantasma, Siniestro, Hada</td>
+                                <td>Fuego, Agua, Hielo, Acero</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lucha</strong></td>
+                                <td>Normal, Hielo, Roca, Siniestro, Acero</td>
+                                <td>Fuego, Agua, Planta, Eléctrico, Tierra, Dragón</td>
+                                <td>Veneno, Volador, Psíquico, Bicho, Hada</td>
+                                <td>Fantasma</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Veneno</strong></td>
+                                <td>Planta, Hada</td>
+                                <td>Normal, Fuego, Agua, Eléctrico, Hielo, Lucha, Volador, Psíquico, Bicho, Dragón, Siniestro</td>
+                                <td>Veneno, Tierra, Roca, Fantasma</td>
+                                <td>Acero</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tierra</strong></td>
+                                <td>Fuego, Eléctrico, Veneno, Roca, Acero</td>
+                                <td>Normal, Agua, Hielo, Lucha, Tierra, Psíquico, Fantasma, Siniestro, Hada</td>
+                                <td>Planta, Bicho</td>
+                                <td>Volador</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Volador</strong></td>
+                                <td>Planta, Lucha, Bicho</td>
+                                <td>Normal, Fuego, Agua, Hielo, Veneno, Tierra, Volador, Psíquico, Fantasma, Dragón, Siniestro, Hada</td>
+                                <td>Eléctrico, Roca, Acero</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Psíquico</strong></td>
+                                <td>Lucha, Veneno</td>
+                                <td>Normal, Fuego, Agua, Planta, Eléctrico, Hielo, Tierra, Volador, Bicho, Fantasma, Dragón, Hada</td>
+                                <td>Psíquico, Acero</td>
+                                <td>Siniestro</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bicho</strong></td>
+                                <td>Planta, Psíquico, Siniestro</td>
+                                <td>Normal, Agua, Eléctrico, Hielo, Tierra, Bicho, Dragón</td>
+                                <td>Fuego, Lucha, Veneno, Volador, Fantasma, Acero, Hada</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Roca</strong></td>
+                                <td>Fuego, Hielo, Volador, Bicho</td>
+                                <td>Normal, Agua, Planta, Eléctrico, Veneno, Psíquico, Fantasma, Dragón, Siniestro, Hada</td>
+                                <td>Lucha, Tierra, Acero</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fantasma</strong></td>
+                                <td>Psíquico, Fantasma</td>
+                                <td>Fuego, Agua, Planta, Eléctrico, Hielo, Lucha, Veneno, Tierra, Volador, Bicho, Roca, Dragón, Acero, Hada</td>
+                                <td>Siniestro</td>
+                                <td>Normal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dragón</strong></td>
+                                <td>Dragón</td>
+                                <td>Normal, Fuego, Agua, Planta, Eléctrico, Hielo, Lucha, Veneno, Tierra, Volador, Psíquico, Bicho, Roca, Fantasma, Siniestro</td>
+                                <td>Acero</td>
+                                <td>Hada</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Siniestro</strong></td>
+                                <td>Psíquico, Fantasma</td>
+                                <td>Normal, Fuego, Agua, Planta, Eléctrico, Hielo, Tierra, Volador, Bicho, Roca, Dragón, Acero</td>
+                                <td>Lucha, Siniestro, Hada</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acero</strong></td>
+                                <td>Hielo, Roca, Hada</td>
+                                <td>Normal, Planta, Lucha, Veneno, Tierra, Volador, Psíquico, Bicho, Fantasma, Dragón, Siniestro</td>
+                                <td>Fuego, Agua, Eléctrico, Acero</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hada</strong></td>
+                                <td>Lucha, Dragón, Siniestro</td>
+                                <td>Normal, Agua, Planta, Eléctrico, Hielo, Tierra, Volador, Psíquico, Bicho, Roca, Fantasma, Hada</td>
+                                <td>Fuego, Veneno, Acero</td>
+                                <td>Ninguno</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a></p>
+        </div>
+    </footer>
+</body>
+</html>

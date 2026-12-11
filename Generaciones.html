@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generaciones Pokémon | PokéEnciclopedia</title>
+    <style>
+        :root {
+            --bg-main: #0c0f14;
+            --bg-card: #151a22;
+            --bg-elevated: #1d2430;
+            --accent-red: #ef5350;
+            --accent-gold: #ffcb05;
+            --accent-blue: #3b4cca;
+            --text-main: #f4f6f9;
+            --text-muted: #b0b8c5;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
+                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12, 15, 20, 0.95);
+            border-bottom: var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0c0f14;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.06rem;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            margin-bottom: 0.6rem;
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            border: var(--border-gold);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem 0.9rem;
+            border-bottom: var(--border-subtle);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PokéEnciclopedia</a>
+                <span>Evolución de la Saga Principal</span>
+            </div>
+            <nav class="nav-strip" aria-label="Secciones Pokémon">
+                <a href="index.html" class="nav-link">1. Inicio</a>
+                <a href="tipos.html" class="nav-link">2. Tipos</a>
+                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
+                <a href="regiones.html" class="nav-link">4. Regiones</a>
+                <a href="generaciones.html" class="nav-link active">5. Generaciones</a>
+                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
+                <a href="historias.html" class="nav-link">7. Historias</a>
+                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
+                <a href="objetos.html" class="nav-link">9. Objetos</a>
+                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
+                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
+                <a href="glosario.html" class="nav-link">12. Glosario</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">De 1996 a la Actualidad</span>
+                <h1>Las 9 Generaciones de Pokémon</h1>
+                <p class="lead">Cada generación inaugura una nueva región, incorpora decenas o cientos de especies inéditas, presenta un trío de Pokémon iniciales y transforma el sistema de combate con nuevas mecánicas.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Repaso por Cada Generación</h2>
+                <div class="grid-cards">
+                    <article class="card">
+                        <span class="badge-type">1.ª Generación · Game Boy</span>
+                        <h3>Kanto (#001 – #151)</h3>
+                        <p>El inicio de la franquicia con <em>Rojo, Verde, Azul y Amarillo</em>. Introdujo 151 especies y 15 tipos elementales.</p>
+                        <p><strong>Iniciales:</strong> Bulbasaur, Charmander y Squirtle.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">2.ª Generación · Game Boy Color</span>
+                        <h3>Johto (#152 – #251)</h3>
+                        <p>Llegó con <em>Oro, Plata y Cristal</em>. Añadió 100 especies, los tipos Acero y Siniestro, crianza, ciclo día/noche y objetos equipables.</p>
+                        <p><strong>Iniciales:</strong> Chikorita, Cyndaquil y Totodile.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">3.ª Generación · Game Boy Advance</span>
+                        <h3>Hoenn (#252 – #386)</h3>
+                        <p>Con <em>Rubí, Zafiro y Esmeralda</em> debutaron 135 especies, los combates dobles, las habilidades y las naturalezas.</p>
+                        <p><strong>Iniciales:</strong> Treecko, Torchic y Mudkip.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">4.ª Generación · Nintendo DS</span>
+                        <h3>Sinnoh (#387 – #493)</h3>
+                        <p><em>Diamante, Perla y Platino</em> sumaron 107 especies y separaron los ataques en físico y especial por movimiento individual.</p>
+                        <p><strong>Iniciales:</strong> Turtwig, Chimchar y Piplup.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">5.ª Generación · Nintendo DS</span>
+                        <h3>Teselia (#494 – #649)</h3>
+                        <p><em>Negro y Blanco</em> añadieron 156 especies nuevas (la mayor cantidad de una sola entrega) y combates triples y rotatorios.</p>
+                        <p><strong>Iniciales:</strong> Snivy, Tepig y Oshawott.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">6.ª Generación · Nintendo 3DS</span>
+                        <h3>Kalos (#650 – #721)</h3>
+                        <p><em>X e Y</em> dieron el salto completo al 3D, introdujeron el tipo Hada y la mecánica de la Megaevolución.</p>
+                        <p><strong>Iniciales:</strong> Chespin, Fennekin y Froakie.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">7.ª Generación · Nintendo 3DS</span>
+                        <h3>Alola (#722 – #809)</h3>
+                        <p><em>Sol y Luna</em> presentaron 88 especies, las formas regionales de Alola, los Ultraentes y los Movimientos Z.</p>
+                        <p><strong>Iniciales:</strong> Rowlet, Litten y Popplio.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">8.ª Generación · Nintendo Switch</span>
+                        <h3>Galar (#810 – #905)</h3>
+                        <p><em>Espada y Escudo</em> incorporaron el Área Silvestre, los fenómenos Dinamax y Gigamax, además de la región antigua de Hisui en <em>Leyendas: Arceus</em>.</p>
+                        <p><strong>Iniciales:</strong> Grookey, Scorbunny y Sobble.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">9.ª Generación · Nintendo Switch</span>
+                        <h3>Paldea (#906 – #1025)</h3>
+                        <p><em>Escarlata y Púrpura</em> apostaron por un mundo abierto completo, los Pokémon Paradoja y el fenómeno de la Teracristalización.</p>
+                        <p><strong>Iniciales:</strong> Sprigatito, Fuecoco y Quaxly.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Tabla Comparativa de Generaciones</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Gen.</th>
+                                <th>Juegos Principales</th>
+                                <th>Nuevos Pokémon</th>
+                                <th>Innovación Destacada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1.ª</strong></td>
+                                <td>Rojo, Verde, Azul, Amarillo</td>
+                                <td>151 (Total: 151)</td>
+                                <td>Captura, 8 gimnasios e intercambio por Cable Link</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2.ª</strong></td>
+                                <td>Oro, Plata, Cristal</td>
+                                <td>100 (Total: 251)</td>
+                                <td>Tipos Acero y Siniestro, crianza, género y reloj interno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3.ª</strong></td>
+                                <td>Rubí, Zafiro, Esmeralda</td>
+                                <td>135 (Total: 386)</td>
+                                <td>Habilidades, naturalezas y combates dobles</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4.ª</strong></td>
+                                <td>Diamante, Perla, Platino</td>
+                                <td>107 (Total: 493)</td>
+                                <td>División físico/especial por ataque y conexión Wi-Fi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5.ª</strong></td>
+                                <td>Negro, Blanco, Negro 2, Blanco 2</td>
+                                <td>156 (Total: 649)</td>
+                                <td>Sprites animados, estaciones del año y MT reutilizables</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6.ª</strong></td>
+                                <td>X, Y, Rubí Omega, Zafiro Alfa</td>
+                                <td>72 (Total: 721)</td>
+                                <td>Gráficos 3D, tipo Hada y Megaevolución</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7.ª</strong></td>
+                                <td>Sol, Luna, Ultrasol, Ultraluna</td>
+                                <td>88 (Total: 809)</td>
+                                <td>Formas regionales, Movimientos Z y Pokémonturas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>8.ª</strong></td>
+                                <td>Espada, Escudo, Leyendas: Arceus</td>
+                                <td>96 (Total: 905)</td>
+                                <td>Dinamax, Gigamax y exploración semiabierta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>9.ª</strong></td>
+                                <td>Escarlata, Púrpura</td>
+                                <td>120 (Total: 1025)</td>
+                                <td>Mundo abierto y Teracristalización</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> — PokéEnciclopedia · Sección 5: Generaciones</p>
+        </div>
+    </footer>
+</body>
+</html>

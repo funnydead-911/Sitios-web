@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teracristalización Pokémon | PokéEnciclopedia</title>
+    <style>
+        :root {
+            --bg-main: #0c0f14;
+            --bg-card: #151a22;
+            --bg-elevated: #1d2430;
+            --accent-red: #ef5350;
+            --accent-gold: #ffcb05;
+            --accent-blue: #3b4cca;
+            --accent-tera: #64ffda;
+            --text-main: #f4f6f9;
+            --text-muted: #b0b8c5;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            /* Facetas cristalinas y corona geométrica Teracristal en el fondo de esta página */
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 210 210'%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Cpolygon points='105,16 182,60 182,150 105,194 28,150 28,60' stroke='%2364ffda' stroke-opacity='0.10' stroke-width='2.5'/%3E%3Cpolygon points='105,42 156,72 156,138 105,168 54,138 54,72' stroke='%23ffcb05' stroke-opacity='0.11' stroke-width='2'/%3E%3Cpolygon points='105,68 132,84 132,126 105,142 78,126 78,84' stroke='%2364ffda' stroke-opacity='0.14' stroke-width='2'/%3E%3Cline x1='105' y1='16' x2='105' y2='68' stroke='%23ffcb05' stroke-opacity='0.09' stroke-width='1.5'/%3E%3Cline x1='182' y1='60' x2='132' y2='84' stroke='%2364ffda' stroke-opacity='0.09' stroke-width='1.5'/%3E%3Cline x1='28' y1='60' x2='78' y2='84' stroke='%2364ffda' stroke-opacity='0.09' stroke-width='1.5'/%3E%3Cline x1='182' y1='150' x2='132' y2='126' stroke='%2364ffda' stroke-opacity='0.09' stroke-width='1.5'/%3E%3Cline x1='28' y1='150' x2='78' y2='126' stroke='%2364ffda' stroke-opacity='0.09' stroke-width='1.5'/%3E%3Cline x1='105' y1='142' x2='105' y2='194' stroke='%23ffcb05' stroke-opacity='0.09' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 20% 15%, rgba(100, 255, 218, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 25%, rgba(255, 203, 5, 0.12), transparent 42%),
+                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+            background-size: 380px 380px, cover, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12, 15, 20, 0.96);
+            border-bottom: var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.78rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            background: rgba(21, 26, 34, 0.92);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0c0f14;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .card {
+            background: rgba(21, 26, 34, 0.92);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            margin-bottom: 0.6rem;
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            border: var(--border-gold);
+        }
+
+        .tera-examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .tera-card {
+            background: rgba(21, 26, 34, 0.93);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .tera-sprite-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.22), var(--bg-elevated) 72%);
+            border: 1px solid rgba(100, 255, 218, 0.55);
+            box-shadow: 0 0 12px rgba(100, 255, 218, 0.18);
+            border-radius: 8px;
+            padding: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .tera-sprite-box img {
+            width: 68px;
+            height: 68px;
+            image-rendering: pixelated;
+            display: block;
+        }
+
+        .tera-info h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+        }
+
+        .tera-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PokéEnciclopedia</a>
+                <span>Teracristalización (9.ª Generación • Paldea)</span>
+            </div>
+            <nav class="nav-strip" aria-label="Secciones Pokémon">
+                <a href="index.html" class="nav-link">1. Inicio</a>
+                <a href="tipos.html" class="nav-link">2. Tipos</a>
+                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
+                <a href="regiones.html" class="nav-link">4. Regiones</a>
+                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
+                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
+                <a href="historias.html" class="nav-link">7. Historias</a>
+                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
+                <a href="objetos.html" class="nav-link">9. Objetos</a>
+                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
+                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
+                <a href="glosario.html" class="nav-link">12. Glosario</a>
+                <a href="megas.html" class="nav-link">13. Megas</a>
+                <a href="movimientos-z.html" class="nav-link">14. Mov. Z</a>
+                <a href="dinamax.html" class="nav-link">15. Dinamax</a>
+                <a href="teracristal.html" class="nav-link active">16. Teracristal</a>
+                <a href="legendarios.html" class="nav-link">17. Legendarios</a>
+                <a href="equipos.html" class="nav-link">18. Equipos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Fenómeno de Paldea</span>
+                <h1>Teracristalización y Teratipos</h1>
+                <p class="lead">Introducida en la novena generación (<em>Escarlata y Púrpura</em>), la Teracristalización envuelve al Pokémon en un brillo cristalino con una joya sobre su cabeza y cambia su tipo defensivo y ofensivo actual a su <strong>Teratipo</strong>.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Cómo Funciona la Teracristalización</h2>
+                <div class="grid-cards">
+                    <article class="card">
+                        <span class="badge-type">Cambio de Tipo</span>
+                        <h3>Defensa y Ataque del Teratipo</h3>
+                        <p>Al teracristalizar, el Pokémon adopta el tipo de su Teratipo (o mantiene el suyo si coincide), modificando sus debilidades, resistencias e inmunidades.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Bonificación STAB</span>
+                        <h3>STAB x2 o x1.5</h3>
+                        <p>Si el Teratipo coincide con uno de los tipos originales del Pokémon, el STAB de ese tipo sube a <strong>x2</strong>; si es un tipo nuevo, obtiene <strong>x1.5</strong> (o x2 con <em>Teracarga</em>/<em>Teraexplosión</em> potenciada).</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Recarga con Cristales</span>
+                        <h3>Orbe Teracristal</h3>
+                        <p>Permite teracristalizar una vez por combate; en zonas o centros Pokémon recarga su energía cristalina para volver a usarse.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Ejemplos Estratégicos de Teratipo</h2>
+                <div class="tera-examples-grid">
+                    <article class="tera-card">
+                        <div class="tera-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/906.png" alt="Sprigatito">
+                        </div>
+                        <div class="tera-info">
+                            <h3>Sprigatito / Meowscarada • Teratipo Planta o Siniestro</h3>
+                            <p>Potencia al máximo su STAB principal o cambia a un tipo defensivo para sorprender a rivales que esperaban su debilidad habitual.</p>
+                        </div>
+                    </article>
+
+                    <article class="tera-card">
+                        <div class="tera-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/909.png" alt="Fuecoco">
+                        </div>
+                        <div class="tera-info">
+                            <h3>Fuecoco / Skeledirge • Teratipo Hada o Agua</h3>
+                            <p>Elimina debilidades clave como Siniestro o Fantasma y gana resistencias estratégicas mientras acumula aumentos con <em>Canto Ardiente</em>.</p>
+                        </div>
+                    </article>
+
+                    <article class="tera-card">
+                        <div class="tera-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/912.png" alt="Quaxly">
+                        </div>
+                        <div class="tera-info">
+                            <h3>Quaxly / Quaquaval • Teratipo Agua o Acero</h3>
+                            <p>Refuerza su ofensiva acuática tras subir Velocidad o le otorga resistencias sólidas para completar su barrido.</p>
+                        </div>
+                    </article>
+
+                    <article class="tera-card">
+                        <div class="tera-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/983.png" alt="Kingambit">
+                        </div>
+                        <div class="tera-info">
+                            <h3>Kingambit • Teratipo Volador o Fantasma</h3>
+                            <p>Evita su debilidad x4 a tipo Lucha (con Volador) o bloquea <em>Velocidad Extrema</em> y ataques Lucha (con Fantasma).</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> | Página 16 de 18</p>
+        </div>
+    </footer>
+</body>
+</html>

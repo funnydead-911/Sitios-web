@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de los Juegos y Mitología | PokéEnciclopedia</title>
+    <style>
+        :root {
+            --bg-main: #0c0f14;
+            --bg-card: #151a22;
+            --bg-elevated: #1d2430;
+            --accent-red: #ef5350;
+            --accent-gold: #ffcb05;
+            --accent-blue: #3b4cca;
+            --text-main: #f4f6f9;
+            --text-muted: #b0b8c5;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.75;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
+                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12, 15, 20, 0.96);
+            border-bottom: var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.78rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0c0f14;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2.25rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 0.85rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 840px;
+            font-size: 1rem;
+        }
+
+        .section {
+            padding: 2.5rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        .section-heading {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .lore-article {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .lore-article.real-history {
+            border-left-color: var(--accent-red);
+        }
+
+        .lore-article h2 {
+            font-size: 1.35rem;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+
+        .lore-article p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .lore-article p:last-child {
+            margin-bottom: 0;
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            border: var(--border-gold);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PokéEnciclopedia</a>
+                <span>Historia de los Juegos y Mitología</span>
+            </div>
+            <nav class="nav-strip" aria-label="Secciones Pokémon">
+                <a href="index.html" class="nav-link">1. Inicio</a>
+                <a href="tipos.html" class="nav-link">2. Tipos</a>
+                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
+                <a href="regiones.html" class="nav-link">4. Regiones</a>
+                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
+                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
+                <a href="historias.html" class="nav-link active">7. Historias</a>
+                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
+                <a href="objetos.html" class="nav-link">9. Objetos</a>
+                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
+                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
+                <a href="glosario.html" class="nav-link">12. Glosario</a>
+                <a href="megas.html" class="nav-link">13. Megas</a>
+                <a href="movimientos-z.html" class="nav-link">14. Mov. Z</a>
+                <a href="dinamax.html" class="nav-link">15. Dinamax</a>
+                <a href="teracristal.html" class="nav-link">16. Teracristal</a>
+                <a href="legendarios.html" class="nav-link">17. Legendarios</a>
+                <a href="equipos.html" class="nav-link">18. Equipos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Archivo Histórico Completo</span>
+                <h1>Historia Real de los Videojuegos y Leyendas de Pokémon</h1>
+                <p class="lead">Un recorrido extenso en dos partes: cómo se crearon y salvaron de la quiebra los videojuegos originales en Japón, y las grandes crónicas mitológicas que dan vida a cada región.</p>
+            </div>
+        </section>
+
+        <!-- PARTE 1: HISTORIA REAL DE LOS VIDEOJUEGOS -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-heading">Parte I: Historia de la Creación de los Videojuegos</h2>
+
+                <article class="lore-article real-history">
+                    <span class="badge-type">1989 - 1990 • De Revista a Estudio</span>
+                    <h2>De "Game Freak" a la Idea de Capsule Monsters</h2>
+                    <p>Antes de ser un estudio de desarrollo, <strong>Game Freak</strong> era una revista artesanal sobre videojuegos escrita y dibujada a mano en Tokio por <strong>Satoshi Tajiri</strong> e ilustrada por <strong>Ken Sugimori</strong> a principios de los años 80. Al ver las limitaciones de los juegos de arcade de la época, Tajiri decidió fundar formalmente la desarrolladora Game Freak en 1989 con el sueño de crear títulos originales.</p>
+                    <p>Cuando Nintendo lanzó la <strong>Game Boy</strong> en 1989, la mayoría de los desarrolladores veían el accesorio <em>Cable Link</em> únicamente como una herramienta para competir en juegos como Tetris. Tajiri tuvo una visión completamente distinta: recordó su infancia recolectando escarabajos y renacuajos en los estanques de Machida e imaginó criaturas digitales desplazándose por el cable de una consola a otra para ser intercambiadas entre amigos. Así redactó la propuesta original llamada <strong>Capsule Monsters</strong> (Capumon), donde los jugadores capturaban, criaban e intercambiaban monstruos.</p>
+                </article>
+
+                <article class="lore-article real-history">
+                    <span class="badge-type">1991 - 1995 • Crisis y Supervivencia</span>
+                    <h2>Seis Años de Desarrollo al Borde de la Quiebra</h2>
+                    <p>El desarrollo de los primeros juegos duró casi seis años, un tiempo descomunal para un juego portátil en los años 90. Debido a problemas de derechos de marca con el nombre <em>Capsule Monsters</em>, el proyecto fue renombrado a <strong>Pocket Monsters</strong>. Durante este proceso, Game Freak estuvo a punto de desaparecer por falta de presupuesto: cinco empleados renunciaron, Tajiri tuvo que dejar de cobrarse salario para pagar al equipo y el estudio sobrevivió aceptando encargos externos para Nintendo y Sega, como <em>Yoshi</em> y <em>Mario & Wario</em>.</p>
+                    <p><strong>Shigeru Miyamoto</strong> (creador de Mario y Zelda) actuó como mentor de Tajiri, aconsejándolo en el diseño del mundo y sugiriendo una idea revolucionaria: lanzar <strong>dos versiones distintas del mismo juego</strong> (<em>Rojo</em> y <em>Verde</em>), cada una con criaturas exclusivas, obligando así a los jugadores a interactuar e intercambiar en la vida real para completar la Pokédex.</p>
+                    <p>En las últimas semanas antes de terminar el cartucho, tras eliminar herramientas de depuración y liberar apenas 300 bytes de memoria, el programador <strong>Shigeki Morimoto</strong> introdujo en secreto a un Pokémon número 151 que solo conocían los desarrolladores: <strong>Mew</strong>. Cuando los jugadores descubrieron su existencia mediante errores de programación y rumores boca a boca, las ventas explotaron de forma imparable.</p>
+                </article>
+
+                <article class="lore-article real-history">
+                    <span class="badge-type">1996 - 2026 • Evolución de la Saga</span>
+                    <h2>De los 8 Bits al Mundo Abierto</h2>
+                    <p>Lanzados el <strong>27 de febrero de 1996</strong> en Japón, <em>Pokémon Rojo y Verde</em> tuvieron un arranque discreto hasta que la leyenda urbana de Mew y el estreno del anime dispararon las ventas a más de 31 millones de copias solo en Game Boy. En 1999 llegaron <em>Oro y Plata</em> (Game Boy Color), diseñados por Satoru Iwata para comprimir toda la región de Johto y Kanto en un solo cartucho.</p>
+                    <p>Con el salto a Game Boy Advance (<em>Rubí y Zafiro</em>, 2002) se estableció la arquitectura moderna de IVs, naturalezas y habilidades. En Nintendo DS (<em>Diamante, Perla, Negro y Blanco</em>) se introdujeron los combates en línea mundiales y narrativas más maduras. En Nintendo 3DS (<em>X e Y</em>, 2013) la franquicia dio el salto completo a los gráficos poligonales en 3D, culminando en Nintendo Switch con el giro hacia la exploración libre y el mundo abierto en <em>Leyendas Pokémon: Arceus</em> y <em>Escarlata y Púrpura</em>.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PARTE 2: LEYENDAS Y MITOLOGÍA DEL UNIVERSO POKÉMON -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-heading">Parte II: Crónicas y Mitología Dentro del Mundo Pokémon</h2>
+
+                <article class="lore-article">
+                    <span class="badge-type">Cosmogonía de Sinnoh</span>
+                    <h2>El Huevo Original y el Nacimiento del Universo</h2>
+                    <p>Antes de que existiera el tiempo, el espacio o la materia, solo había un vórtice de caos absoluto. En el centro de esa nada apareció un huevo del cual emergió <strong>Arceus</strong>, el Pokémon Alfa. Para sostener el universo recién creado, dio vida a dos seres supremos: <strong>Dialga</strong>, cuyo latido hizo que el tiempo comenzara a fluir hacia adelante, y <strong>Palkia</strong>, cuya respiración expandió las dimensiones del espacio.</p>
+                    <p>Al crearse la materia también surgió su contraparte: la antimateria. De esa dualidad nació <strong>Giratina</strong>, un ser tan violento y desestabilizador que Arceus lo desterró al <em>Mundo Distorsión</em>, un plano inverso donde las leyes de la gravedad y el tiempo no siguen ningún orden lógico, sirviendo como contrapeso silencioso para que la realidad no colapse. Finalmente, creó a <strong>Uxie</strong> (sabiduría), <strong>Mesprit</strong> (emoción) y <strong>Azelf</strong> (voluntad) para dotar de conciencia a los seres vivos.</p>
+                </article>
+
+                <article class="lore-article">
+                    <span class="badge-type">La Tragedia de Ciudad Iris</span>
+                    <h2>El Incendio de la Torre Latón y las Bestias Legendarias</h2>
+                    <p>Siglos atrás, en Ciudad Iris (Johto), se alzaban dos torres majestuosas de nueve pisos que simbolizaban la amistad entre humanos y Pokémon. En la cima de la Torre Campana descansaba <strong>Ho-Oh</strong>, mientras que en la Torre Latón posaba <strong>Lugia</strong>.</p>
+                    <p>Una noche, un rayo devastador impactó sobre la Torre Latón y el fuego ardió durante tres días hasta que un aguacero torrencial apagó las llamas. Entre los escombros quedaron atrapados tres Pokémon que perdieron la vida. Conmovido, Ho-Oh descendió y utilizó su fuego sagrado para resucitarlos, reencarnándolos con los poderes de los elementos que marcaron aquel suceso: <strong>Raikou</strong> (el rayo que inició el fuego), <strong>Entei</strong> (las llamas que consumieron la torre) y <strong>Suicune</strong> (la lluvia que extinguió el incendio).</p>
+                </article>
+
+                <article class="lore-article">
+                    <span class="badge-type">La Guerra Antigua de Kalos</span>
+                    <h2>AZ, el Arma Definitiva y la Flor Eterna</h2>
+                    <p>Hace 3.000 años, el rey de Kalos, un hombre gigantesco llamado <strong>AZ</strong>, amaba profundamente a un Floette único que sostenía una flor extinta. Cuando la guerra reclamó la vida de su compañero, el dolor llevó a AZ a construir una máquina colosal alimentada por la energía vital de miles de Pokémon para resucitarlo. La máquina devolvió la vida e inmortalidad a Floette, pero AZ la convirtió en el <strong>Arma Definitiva</strong> para destruir a ambos bandos y acabar con la guerra.</p>
+                    <p>Horrorizado al saber el costo de su resurrección, Floette abandonó a AZ, condenándolo a vagar inmortal durante tres mil años hasta que logró redimirse y reencontrarse con su amigo.</p>
+                </article>
+
+                <article class="lore-article">
+                    <span class="badge-type">El Cisma de Teselia</span>
+                    <h2>Los Reyes Gemelos y el Dragón Original</h2>
+                    <p>En la antigüedad, dos hermanos gemelos fundaron Teselia junto a un único y todopoderoso <strong>Dragón Original</strong>. Con el tiempo, los hermanos se dividieron de forma irreconciliable: el mayor defendía la <strong>Verdad</strong> y el menor los <strong>Ideales</strong>. Incapaz de elegir entre ambos, el Dragón Original se partió en dos: <strong>Reshiram</strong> acompañó al hermano mayor y <strong>Zekrom</strong> al menor, dejando tras su separación un cuerpo vacío y helado del que nació <strong>Kyurem</strong>.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> | Página 7 de 18</p>
+        </div>
+    </footer>
+</body>
+</html>

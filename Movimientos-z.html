@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimientos Z Pokémon | PokéEnciclopedia</title>
+    <style>
+        :root {
+            --bg-main: #0c0f14;
+            --bg-card: #151a22;
+            --bg-elevated: #1d2430;
+            --accent-red: #ef5350;
+            --accent-gold: #ffcb05;
+            --accent-blue: #3b4cca;
+            --accent-z: #26c6da;
+            --text-main: #f4f6f9;
+            --text-muted: #b0b8c5;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            /* Brazalete Z / Aro con Cristal Z central en el fondo de esta página */
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='110' cy='110' r='84' stroke='%2326c6da' stroke-opacity='0.11' stroke-width='7'/%3E%3Ccircle cx='110' cy='110' r='68' stroke='%23ffcb05' stroke-opacity='0.10' stroke-width='2.5' stroke-dasharray='10 6'/%3E%3Cpolygon points='110,64 148,88 148,132 110,156 72,132 72,88' stroke='%23ffcb05' stroke-opacity='0.12' stroke-width='3'/%3E%3Cpolygon points='110,82 132,96 132,124 110,138 88,124 88,96' stroke='%2326c6da' stroke-opacity='0.14' stroke-width='2.5'/%3E%3Cpath d='M98 98 H122 L98 122 H122' stroke='%23ffcb05' stroke-opacity='0.15' stroke-width='3.5'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 18% 15%, rgba(38, 198, 218, 0.15), transparent 38%),
+                radial-gradient(circle at 85% 25%, rgba(255, 203, 5, 0.12), transparent 42%),
+                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+            background-size: 390px 390px, cover, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12, 15, 20, 0.96);
+            border-bottom: var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.78rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            background: rgba(21, 26, 34, 0.92);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0c0f14;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .card {
+            background: rgba(21, 26, 34, 0.92);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            margin-bottom: 0.6rem;
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            border: var(--border-gold);
+        }
+
+        .z-examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .z-card {
+            background: rgba(21, 26, 34, 0.93);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .z-sprite-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-elevated);
+            border: var(--border-gold);
+            border-radius: 8px;
+            padding: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .z-sprite-box img {
+            width: 68px;
+            height: 68px;
+            image-rendering: pixelated;
+            display: block;
+        }
+
+        .z-info h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+        }
+
+        .z-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PokéEnciclopedia</a>
+                <span>Movimientos Z (7.ª Generación • Alola)</span>
+            </div>
+            <nav class="nav-strip" aria-label="Secciones Pokémon">
+                <a href="index.html" class="nav-link">1. Inicio</a>
+                <a href="tipos.html" class="nav-link">2. Tipos</a>
+                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
+                <a href="regiones.html" class="nav-link">4. Regiones</a>
+                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
+                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
+                <a href="historias.html" class="nav-link">7. Historias</a>
+                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
+                <a href="objetos.html" class="nav-link">9. Objetos</a>
+                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
+                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
+                <a href="glosario.html" class="nav-link">12. Glosario</a>
+                <a href="megas.html" class="nav-link">13. Megas</a>
+                <a href="movimientos-z.html" class="nav-link active">14. Mov. Z</a>
+                <a href="dinamax.html" class="nav-link">15. Dinamax</a>
+                <a href="teracristal.html" class="nav-link">16. Teracristal</a>
+                <a href="legendarios.html" class="nav-link">17. Legendarios</a>
+                <a href="equipos.html" class="nav-link">18. Equipos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Poder Z de Alola</span>
+                <h1>Movimientos Z y Brazalete Z</h1>
+                <p class="lead">Introducidos en la séptima generación (<em>Sol y Luna</em>), los Movimientos Z combinan la energía del entrenador (a través del <strong>Brazalete Z</strong> o Aro Z) con un <strong>Cristal Z</strong> equipado por el Pokémon para desatar un ataque devastador de un solo uso por combate.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Cómo Funcionan los Movimientos Z</h2>
+                <div class="grid-cards">
+                    <article class="card">
+                        <span class="badge-type">Un Uso por Batalla</span>
+                        <h3>Limitados a Uno por Combate</h3>
+                        <p>Aunque varios Pokémon de tu equipo lleven un Cristal Z, solo puedes ejecutar un Movimiento Z en toda la batalla.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Ofensivo y Estado</span>
+                        <h3>Potencia o Efecto Extra</h3>
+                        <p>Transforman un movimiento del mismo tipo en una versión de altísima potencia (capaz incluso de atravesar parcialmente <em>Protección</em>), o potencian movimientos de estado.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge-type">Cristales Especiales</span>
+                        <h3>Movimientos Z Exclusivos</h3>
+                        <p>Ciertas especies o legendarios cuentan con Cristales Z propios que desbloquean animaciones y efectos únicos (como Pikachu, Raichu de Alola, Snorlax o Solgaleo/Lunala).</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Ejemplos Emblemáticos con Movimientos Z</h2>
+                <div class="z-examples-grid">
+                    <article class="z-card">
+                        <div class="z-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu">
+                        </div>
+                        <div class="z-info">
+                            <h3>Pikachu • Gigarrayo Fulminante</h3>
+                            <p>Con el <em>Pikastal Z</em> y el movimiento <em>Placaje Eléctrico</em>, ejecuta un ataque Eléctrico exclusivo de enorme potencia.</p>
+                        </div>
+                    </article>
+
+                    <article class="z-card">
+                        <div class="z-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png" alt="Snorlax">
+                        </div>
+                        <div class="z-info">
+                            <h3>Snorlax • Arrojo Intempestivo</h3>
+                            <p>Con el <em>Snorlastal Z</em> y <em>Giga Impacto</em>, desata un golpe físico devastador de tipo Normal.</p>
+                        </div>
+                    </article>
+
+                    <article class="z-card">
+                        <div class="z-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/722.png" alt="Rowlet">
+                        </div>
+                        <div class="z-info">
+                            <h3>Rowlet / Decidueye • Aluvión de Flechas Sombrías</h3>
+                            <p>Con el <em>Decidium Z</em> y <em>Puntada Sombría</em>, lanza una lluvia de flechas espectrales que ignora cambios de estadísticas.</p>
+                        </div>
+                    </article>
+
+                    <article class="z-card">
+                        <div class="z-sprite-box">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/791.png" alt="Solgaleo">
+                        </div>
+                        <div class="z-info">
+                            <h3>Solgaleo • Embestida Solar</h3>
+                            <p>Con el <em>Solganium Z</em> y <em>Mete impacto</em>, combina energía solar y acero en un golpe de alto impacto.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> | Página 14 de 18</p>
+        </div>
+    </footer>
+</body>
+</html>

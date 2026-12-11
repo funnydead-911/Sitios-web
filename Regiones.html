@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapas y Regiones | PokéEnciclopedia</title>
+    <style>
+        :root {
+            --bg-main: #0c0f14;
+            --bg-card: #151a22;
+            --bg-elevated: #1d2430;
+            --accent-red: #ef5350;
+            --accent-gold: #ffcb05;
+            --accent-blue: #3b4cca;
+            --text-main: #f4f6f9;
+            --text-muted: #b0b8c5;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
+                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(12, 15, 20, 0.95);
+            border-bottom: var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0c0f14;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .region-media {
+            width: 100%;
+            height: 170px;
+            background: var(--bg-elevated);
+            border-bottom: var(--border-subtle);
+            overflow: hidden;
+        }
+
+        .region-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.92) contrast(1.05);
+        }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            margin-bottom: 0.6rem;
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            border: var(--border-gold);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem 0.9rem;
+            border-bottom: var(--border-subtle);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--bg-elevated);
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PokéEnciclopedia</a>
+                <span>Geografía, Rutas y Ligas</span>
+            </div>
+            <nav class="nav-strip" aria-label="Secciones Pokémon">
+                <a href="index.html" class="nav-link">1. Inicio</a>
+                <a href="tipos.html" class="nav-link">2. Tipos</a>
+                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
+                <a href="regiones.html" class="nav-link active">4. Regiones</a>
+                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
+                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
+                <a href="historias.html" class="nav-link">7. Historias</a>
+                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
+                <a href="objetos.html" class="nav-link">9. Objetos</a>
+                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
+                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
+                <a href="glosario.html" class="nav-link">12. Glosario</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Exploración del Mundo Pokémon</span>
+                <h1>Mapas y Regiones Principales</h1>
+                <p class="lead">Cada región cuenta con su propia geografía, ecosistemas, rutas, ciudades y desafíos de Liga, inspirados en distintos territorios del mundo real.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Regiones Icónicas</h2>
+                <div class="grid-cards">
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTUA6b5y_pvlvw_HG5qqod0AIWvTnaaWc5auZ3ozl4TvZYORdSgb4B1-zQBtjiXp2u0kpkotNKU10UwLQc" alt="Bosques y montañas verdes de Japón que evocan las rutas de Kanto">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">1.ª Generación</span>
+                            <h3>Kanto</h3>
+                            <p>Región clásica inspirada en la región de Kantō en Japón. Inicia en Pueblo Paleta y cuenta con 8 gimnasios y la Meseta Añil.</p>
+                            <p><strong>Legendarios:</strong> Articuno, Zapdos, Moltres y Mewtwo.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTUnNTn1dBen-FIRw7Q9K5z-7LMUhlLHuuPwvwUzcrlkERwvcaU52yjKexaU8P64n9zqGSk1VWba97AYR8" alt="Templo tradicional japonés y jardín otoñal que evocan la cultura de Johto">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">2.ª Generación</span>
+                            <h3>Johto</h3>
+                            <p>Conectada al oeste de Kanto, destaca por su cultura tradicional, torres históricas y el Bosque Encantado.</p>
+                            <p><strong>Legendarios:</strong> Lugia, Ho-Oh y las bestias legendarias.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQfsafRDxGOHM-7exO3X-9Bq_fK_S-Xfu_u-ocrlTYy7Gv13KSGKLCLFPyCcobtuNZnnrQ5xPNbuJ2p-Pw" alt="Isla volcánica junto al mar azul que evoca los paisajes costeros de Hoenn">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">3.ª Generación</span>
+                            <h3>Hoenn</h3>
+                            <p>Región tropical con volcanes, arrecifes, amplias rutas acuáticas y selvas, inspirada en Kyūshū.</p>
+                            <p><strong>Legendarios:</strong> Kyogre, Groudon y Rayquaza.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSdldRjD6IZXPkFjDbYKca52-bAnGL8M2UGMZDXXwoQwwS0-_09DDho2AfDLqxEKJFEYysk300Ngavxo48" alt="Cumbres nevadas invernales que evocan la cordillera de Sinnoh">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">4.ª Generación</span>
+                            <h3>Sinnoh</h3>
+                            <p>Dominada por el Monte Corona, lagos míticos y climas nevados, inspirada en Hokkaido.</p>
+                            <p><strong>Legendarios:</strong> Dialga, Palkia, Giratina y Arceus.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQJTciTKP6OjDhCK9Xzzj67QuBsgswK4lxNKsXnrSkmIVIT6L933jIoeDzGhzwJce4F6KbGQxF4q1I-TKA" alt="Puente sobre el río y horizonte urbano que evocan las ciudades de Teselia">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">5.ª Generación</span>
+                            <h3>Teselia (Unova)</h3>
+                            <p>Región lejana con grandes metrópolis como Ciudad Porcelana y cambios de estación marcados.</p>
+                            <p><strong>Legendarios:</strong> Reshiram, Zekrom y Kyurem.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTA8OrSS1Vsjjp-kTSPf0PgqsJK4Rx3Poe5tt1hP6TflwJ2IGoYFG5d2i4PFI4PLyzz8NtHFYJNGUGahLI" alt="Arquitectura europea tradicional que evoca la ambientación de Kalos">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">6.ª Generación</span>
+                            <h3>Kalos</h3>
+                            <p>Inspirada en Francia, con Ciudad Luminalia en el centro y fuerte vínculo con la megaevolución.</p>
+                            <p><strong>Legendarios:</strong> Xerneas, Yveltal y Zygarde.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ7jIn-aYuGYdVtQHDu71lCNTr2EtzPp2i3lQ7UaiYaMhiri7NPdyrOsEWT57zXEZFHihvvL4hCb4jFX2I" alt="Costa volcánica con palmeras que evoca el archipiélago de Alola">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">7.ª Generación</span>
+                            <h3>Alola</h3>
+                            <p>Archipiélago tropical inspirado en Hawái, con recorrido insular y capitanes en lugar de gimnasios tradicionales.</p>
+                            <p><strong>Legendarios:</strong> Solgaleo, Lunala y Necrozma.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQV_Uv1H2dSHW0xtVqasaXM7jBX8hXe5eCRidQhafEnG1EPz28XerlxRZFTzcVGmj1qO-Zo4rEH879e-3o" alt="Murallas históricas y rascacielos que evocan el contraste urbano de Galar">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">8.ª Generación</span>
+                            <h3>Galar</h3>
+                            <p>Inspirada en el Reino Unido, famosa por sus estadios de combate con público y el fenómeno Dinamax.</p>
+                            <p><strong>Legendarios:</strong> Zacian, Zamazenta y Eternatus.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="region-media">
+                            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTbMy0yIv58OOBq2ZbXx9XnqzmgTWiYekfmYSCxfkku3FNzkIPQSghk4PTTUQCu_UhzQ5r2KH9nzpvvt9Q" alt="Costa mediterránea y colinas rocosas que evocan los paisajes de Paldea">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge-type">9.ª Generación</span>
+                            <h3>Paldea</h3>
+                            <p>Inspirada en la península ibérica, con mundo abierto, academia central y tres grandes rutas paralelas.</p>
+                            <p><strong>Legendarios:</strong> Koraidon y Miraidon.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Resumen Geográfico y de Progresión</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Región</th>
+                                <th>Inspiración Geográfica</th>
+                                <th>Entorno Característico</th>
+                                <th>Prueba / Meta Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Kanto</strong></td>
+                                <td>Kantō (Japón)</td>
+                                <td>Pueblos costeros, cueva de piedra y rutas verdes</td>
+                                <td>8 Medallas de Gimnasio y Alto Mando</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Johto</strong></td>
+                                <td>Kansai / oeste de Japón</td>
+                                <td>Ruinas antiguas, lagos y bosques</td>
+                                <td>8 Medallas, Liga Pokémon y conexión con Kanto</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hoenn</strong></td>
+                                <td>Kyūshū (Japón)</td>
+                                <td>Volcanes, desierto, selva y rutas marinas</td>
+                                <td>8 Medallas, Liga Pokémon y conflicto climático</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sinnoh</strong></td>
+                                <td>Hokkaido (Japón)</td>
+                                <td>Montañas nevadas, pantanos y lagos</td>
+                                <td>8 Medallas, Liga Pokémon y Monte Corona</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Teselia</strong></td>
+                                <td>Área metropolitana de Nueva York</td>
+                                <td>Rascacielos, puentes y zonas rurales</td>
+                                <td>8 Medallas y Liga Pokémon de Teselia</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kalos</strong></td>
+                                <td>Francia</td>
+                                <td>Campos, cuevas cristalinas y ciudades históricas</td>
+                                <td>8 Medallas y Liga Pokémon de Kalos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alola</strong></td>
+                                <td>Hawái</td>
+                                <td>Cuatro islas principales, playas y volcanes</td>
+                                <td>Recorrido insular, pruebas y Grandes Pruebas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Galar</strong></td>
+                                <td>Reino Unido</td>
+                                <td>Área Silvestre, pueblos industriales y estadios</td>
+                                <td>Circuito de Gimnasios y Copa de Galar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Paldea</strong></td>
+                                <td>España y Portugal</td>
+                                <td>Lago, desierto, bosque, nieve y gran cráter</td>
+                                <td>Travesía de la Victoria, Senda Estrellada y Vía Láctea</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> — PokéEnciclopedia · Sección 4: Regiones</p>
+        </div>
+    </footer>
+</body>
+</html>
