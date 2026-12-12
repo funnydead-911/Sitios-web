@@ -1,388 +1,749 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokéEnciclopedia | Historia y Origen de Pokémon</title>
-    <style>
-        :root {
-            --bg-main: #0c0f14;
-            --bg-card: #151a22;
-            --bg-elevated: #1d2430;
-            --accent-red: #ef5350;
-            --accent-gold: #ffcb05;
-            --accent-blue: #3b4cca;
-            --text-main: #f4f6f9;
-            --text-muted: #b0b8c5;
-            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
-            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maison Vespera: gafas y monturas de ultra lujo forjadas en titanio japonés, oro de 18 quilates y cristal mineral óptico.">
+  <title>Inicio | Maison Vespera — Alta Óptica de Lujo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-negro: #0A0A0A;
+      --color-negro-elevado: #121212;
+      --color-blanco: #FFFFFF;
+      --color-dorado: #D4AF37;
+      --color-plata: #C0C0C0;
+      --color-plata-claro: #E0E0E0;
 
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+      --fuente-titulo: 'Cinzel', Georgia, serif;
+      --fuente-cuerpo: 'Montserrat', sans-serif;
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-            line-height: 1.65;
-            /* Símbolo de Pokébola en el fondo de la página */
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='110' cy='110' r='82' stroke='%23ffcb05' stroke-opacity='0.09' stroke-width='4'/%3E%3Cpath d='M28 110 A82 82 0 0 1 192 110' stroke='%23ef5350' stroke-opacity='0.10' stroke-width='4'/%3E%3Cline x1='28' y1='110' x2='86' y2='110' stroke='%23ffcb05' stroke-opacity='0.10' stroke-width='4'/%3E%3Cline x1='134' y1='110' x2='192' y2='110' stroke='%23ffcb05' stroke-opacity='0.10' stroke-width='4'/%3E%3Ccircle cx='110' cy='110' r='24' fill='%230c0f14' fill-opacity='0.55' stroke='%23ffcb05' stroke-opacity='0.13' stroke-width='4'/%3E%3Ccircle cx='110' cy='110' r='11' stroke='%23ffcb05' stroke-opacity='0.15' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E"),
-                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
-                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
-                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
-            background-size: 380px 380px, cover, cover, cover;
-            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
-            background-attachment: fixed;
-            min-height: 100vh;
-        }
+      --transicion-base: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ancho-maximo: 1240px;
+    }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .container {
-            width: 92%;
-            max-width: 1180px;
-            margin: 0 auto;
-        }
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+    }
 
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(12, 15, 20, 0.96);
-            border-bottom: var(--border-gold);
-            padding: 1rem 0;
-        }
+    body {
+      font-family: var(--fuente-cuerpo);
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+      line-height: 1.7;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
 
-        .header-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
 
-        .brand {
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-            font-size: 1.05rem;
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transicion-base);
+    }
 
-        .nav-strip {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 0.85rem;
-        }
+    ul {
+      list-style: none;
+    }
 
-        .nav-link {
-            font-size: 0.78rem;
-            padding: 0.35rem 0.65rem;
-            border-radius: 6px;
-            background: rgba(21, 26, 34, 0.92);
-            border: var(--border-subtle);
-            color: var(--text-muted);
-            transition: all 0.2s ease;
-        }
+    .contenedor {
+      width: 100%;
+      max-width: var(--ancho-maximo);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
 
-        .nav-link:hover,
-        .nav-link.active {
-            color: #0c0f14;
-            background: var(--accent-gold);
-            border-color: var(--accent-gold);
-            font-weight: 700;
-        }
+    h1, h2, h3, h4 {
+      font-family: var(--fuente-titulo);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
 
-        .hero-banner {
-            padding: 3rem 0 2.25rem;
-            border-bottom: var(--border-subtle);
-        }
+    .etiqueta-seccion {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-dorado);
+      margin-bottom: 0.75rem;
+    }
 
-        .tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--accent-gold);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
+    .titulo-seccion {
+      font-size: 1.75rem;
+      color: var(--color-blanco);
+      margin-bottom: 1rem;
+    }
 
-        h1 {
-            font-size: 1.9rem;
-            line-height: 1.2;
-            margin-bottom: 0.85rem;
-        }
+    .titulo-seccion--oscuro {
+      color: var(--color-negro);
+    }
 
-        .lead {
-            color: var(--text-muted);
-            max-width: 820px;
-            font-size: 0.98rem;
-        }
+    .linea-dorada {
+      width: 64px;
+      height: 2px;
+      background-color: var(--color-dorado);
+      margin: 1rem auto 2rem;
+    }
 
-        .section {
-            padding: 2.25rem 0;
-            border-bottom: var(--border-subtle);
-        }
+    .btn {
+      display: inline-block;
+      padding: 0.95rem 2.1rem;
+      font-family: var(--fuente-cuerpo);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid var(--color-dorado);
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transicion-base);
+    }
 
-        h2 {
-            font-size: 1.35rem;
-            margin-bottom: 1rem;
-            color: var(--accent-gold);
-        }
+    .btn--dorado {
+      background-color: var(--color-dorado);
+      color: var(--color-negro);
+    }
 
-        .story-box {
-            background: rgba(21, 26, 34, 0.92);
-            border: var(--border-subtle);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
+    .btn--dorado:hover,
+    .btn--dorado:focus-visible {
+      background-color: transparent;
+      color: var(--color-dorado);
+      outline: none;
+    }
 
-        .story-box p {
-            color: var(--text-muted);
-            margin-bottom: 0.85rem;
-            font-size: 0.95rem;
-        }
+    .btn--contorno {
+      background-color: transparent;
+      color: var(--color-blanco);
+      border-color: var(--color-plata);
+    }
 
-        .story-box p:last-child {
-            margin-bottom: 0;
-        }
+    .btn--contorno:hover,
+    .btn--contorno:focus-visible {
+      border-color: var(--color-dorado);
+      color: var(--color-dorado);
+      outline: none;
+    }
 
-        .grid-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.1rem;
-        }
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(8px);
+    }
 
-        .card {
-            display: block;
-            background: rgba(21, 26, 34, 0.92);
-            border: var(--border-subtle);
-            border-radius: 10px;
-            padding: 1.25rem;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
+    .cabecera__contenido {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 1.25rem;
+    }
 
-        .card:hover {
-            border-color: var(--accent-gold);
-            transform: translateY(-2px);
-        }
+    .marca {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
-        .card h3 {
-            font-size: 1.05rem;
-            margin-bottom: 0.45rem;
-            color: var(--text-main);
-        }
+    .marca__nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--color-blanco);
+      text-transform: uppercase;
+    }
 
-        .card p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
+    .marca__nombre span {
+      color: var(--color-dorado);
+    }
 
-        .badge-type {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-            margin-bottom: 0.6rem;
-            background: var(--bg-elevated);
-            color: var(--accent-gold);
-            border: var(--border-gold);
-        }
+    .marca__lema {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-plata);
+    }
 
-        .site-footer {
-            padding: 1.75rem 0;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-    </style>
+    .navegacion__lista {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .navegacion__enlace {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-plata-claro);
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navegacion__enlace:hover,
+    .navegacion__enlace:focus-visible,
+    .navegacion__enlace--activo {
+      color: var(--color-dorado);
+      border-bottom-color: var(--color-dorado);
+      outline: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 5.5rem 1.25rem;
+      text-align: center;
+      background-color: var(--color-negro);
+      border-bottom: 1px solid var(--color-dorado);
+      overflow: hidden;
+    }
+
+    .hero__imagen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(85%) contrast(125%) brightness(26%) sepia(20%);
+      z-index: 1;
+    }
+
+    .hero__contenido {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero__titulo {
+      font-size: 2rem;
+      color: var(--color-blanco);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero__titulo span {
+      color: var(--color-dorado);
+    }
+
+    .hero__bajada {
+      font-size: 0.98rem;
+      color: var(--color-plata-claro);
+      max-width: 680px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .hero__acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .seccion {
+      padding: 4rem 0;
+    }
+
+    .seccion--oscura {
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+    }
+
+    .seccion--plata {
+      background-color: var(--color-plata-claro);
+      color: var(--color-negro);
+    }
+
+    .seccion__encabezado {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .seccion__descripcion {
+      color: var(--color-plata);
+      font-size: 0.95rem;
+    }
+
+    .seccion__descripcion--oscura {
+      color: #333333;
+    }
+
+    .grid-atributos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .tarjeta-atributo {
+      background-color: var(--color-negro-elevado);
+      border: 1px solid rgba(192, 192, 192, 0.25);
+      border-top: 3px solid var(--color-dorado);
+      padding: 2rem 1.75rem;
+    }
+
+    .tarjeta-atributo__indice {
+      display: block;
+      font-family: var(--fuente-titulo);
+      font-size: 1.5rem;
+      color: var(--color-dorado);
+      margin-bottom: 0.65rem;
+    }
+
+    .tarjeta-atributo__titulo {
+      font-size: 1.15rem;
+      color: var(--color-blanco);
+      margin-bottom: 0.75rem;
+    }
+
+    .tarjeta-atributo__texto {
+      font-size: 0.92rem;
+      color: var(--color-plata-claro);
+    }
+
+    .grid-coleccion {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .tarjeta-lente {
+      background-color: var(--color-blanco);
+      color: var(--color-negro);
+      border: 1px solid var(--color-plata);
+      border-bottom: 4px solid var(--color-dorado);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tarjeta-lente__imagen-caja {
+      height: 225px;
+      background-color: var(--color-negro);
+      overflow: hidden;
+    }
+
+    .tarjeta-lente__imagen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(70%) contrast(120%) brightness(78%) sepia(18%);
+      transition: var(--transicion-base);
+    }
+
+    .tarjeta-lente:hover .tarjeta-lente__imagen {
+      transform: scale(1.04);
+      filter: grayscale(40%) contrast(115%) brightness(88%) sepia(12%);
+    }
+
+    .tarjeta-lente__cuerpo {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tarjeta-lente__serie {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7A5C10;
+      margin-bottom: 0.4rem;
+    }
+
+    .tarjeta-lente__nombre {
+      font-size: 1.25rem;
+      color: var(--color-negro);
+      margin-bottom: 0.65rem;
+    }
+
+    .tarjeta-lente__texto {
+      font-size: 0.9rem;
+      color: #2A2A2A;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .tarjeta-lente__pie {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-plata-claro);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tarjeta-lente__precio {
+      color: #7A5C10;
+    }
+
+    .pie-pagina {
+      background-color: var(--color-negro);
+      border-top: 1px solid var(--color-dorado);
+      padding: 3.5rem 0 2rem;
+      color: var(--color-plata);
+    }
+
+    .pie-pagina__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+    }
+
+    .pie-pagina__marca {
+      font-family: var(--fuente-titulo);
+      font-size: 1.2rem;
+      color: var(--color-blanco);
+      letter-spacing: 0.16em;
+      margin-bottom: 0.75rem;
+    }
+
+    .pie-pagina__marca span {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__resumen {
+      font-size: 0.86rem;
+      color: var(--color-plata);
+      max-width: 340px;
+    }
+
+    .pie-pagina__subtitulo {
+      font-family: var(--fuente-titulo);
+      font-size: 0.92rem;
+      color: var(--color-dorado);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .pie-pagina__enlaces {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .pie-pagina__enlaces a:hover {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__inferior {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--color-plata);
+    }
+
+    @media (max-width: 480px) {
+      .btn {
+        width: 100%;
+        padding: 0.9rem 1.25rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .cabecera__contenido {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1.1rem 2rem;
+      }
+
+      .marca {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .hero {
+        padding: 7rem 2rem;
+      }
+
+      .hero__titulo {
+        font-size: 2.75rem;
+      }
+
+      .titulo-seccion {
+        font-size: 2.2rem;
+      }
+
+      .grid-atributos {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-coleccion {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pie-pagina__inferior {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .contenedor {
+        padding: 0 2rem;
+      }
+
+      .seccion {
+        padding: 5.5rem 0;
+      }
+
+      .grid-coleccion {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header class="site-header">
-        <div class="container">
-            <div class="header-bar">
-                <a href="index.html" class="brand">PokéEnciclopedia</a>
-                <span>Origen, Historia y Enciclopedia</span>
-            </div>
-            <nav class="nav-strip" aria-label="Secciones Pokémon">
-                <a href="index.html" class="nav-link active">1. Inicio</a>
-                <a href="tipos.html" class="nav-link">2. Tipos</a>
-                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
-                <a href="regiones.html" class="nav-link">4. Regiones</a>
-                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
-                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
-                <a href="historias.html" class="nav-link">7. Historias</a>
-                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
-                <a href="objetos.html" class="nav-link">9. Objetos</a>
-                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
-                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
-                <a href="glosario.html" class="nav-link">12. Glosario</a>
-                <a href="megas.html" class="nav-link">13. Megas</a>
-                <a href="movimientos-z.html" class="nav-link">14. Mov. Z</a>
-                <a href="dinamax.html" class="nav-link">15. Dinamax</a>
-                <a href="teracristal.html" class="nav-link">16. Teracristal</a>
-                <a href="legendarios.html" class="nav-link">17. Legendarios</a>
-                <a href="equipos.html" class="nav-link">18. Equipos</a>
-            </nav>
+  <header class="cabecera">
+    <div class="contenedor cabecera__contenido">
+      <a href="index.html" class="marca" aria-label="Maison Vespera Inicio">
+        <span class="marca__nombre">Maison <span>Vespera</span></span>
+        <span class="marca__lema">Alta Óptica de Autor</span>
+      </a>
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a href="index.html" class="navegacion__enlace navegacion__enlace--activo" aria-current="page">Inicio</a></li>
+          <li><a href="about.html" class="navegacion__enlace">La Casa</a></li>
+          <li><a href="contact.html" class="navegacion__enlace">Boutiques</a></li>
+          <li><a href="terms.html" class="navegacion__enlace">Términos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo-principal">
+      <img
+        src="https://picsum.photos/seed/vespera-eyewear-hero/1600/900"
+        alt="Gafas artesanales de titanio y detalles dorados de Maison Vespera"
+        class="hero__imagen"
+      >
+      <div class="hero__contenido">
+        <span class="etiqueta-seccion">Edición Limitada · Sabae &amp; Ginebra</span>
+        <h1 id="titulo-principal" class="hero__titulo">
+          La Mirada Como Obra de <span>Precisión Absoluta</span>
+        </h1>
+        <p class="hero__bajada">
+          Monturas esculpidas en titanio beta, oro macizo de 18 quilates y cristales minerales tallados a mano. Piezas numeradas concebidas para quienes exigen distinción silenciosa.
+        </p>
+        <div class="hero__acciones">
+          <a href="#coleccion" class="btn btn--dorado">Descubrir la Colección</a>
+          <a href="about.html" class="btn btn--contorno">Nuestra Manufactura</a>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main>
-        <section class="hero-banner">
-            <div class="container">
-                <span class="tag">El Origen de una Leyenda</span>
-                <h1>¿Cómo Nació Pokémon y Quién lo Creó?</h1>
-                <p class="lead">De la infancia recolectando insectos en los bosques de Tokio a convertirse en la franquicia multimedia más grande del planeta.</p>
-            </div>
-        </section>
+    <section class="seccion seccion--oscura" aria-labelledby="titulo-propuesta">
+      <div class="contenedor">
+        <header class="seccion__encabezado">
+          <span class="etiqueta-seccion">Ingeniería Óptica</span>
+          <h2 id="titulo-propuesta" class="titulo-seccion">Excelencia en Cada Milímetro</h2>
+          <div class="linea-dorada" aria-hidden="true"></div>
+          <p class="seccion__descripcion">
+            Cada par de lentes supera más de doscientas operaciones manuales para garantizar equilibrio ingrávido, nitidez cristalina y longevidad perpetua.
+          </p>
+        </header>
 
-        <section class="section">
-            <div class="container">
-                <h2>La Historia Detrás del Juego</h2>
-                <div class="story-box">
-                    <p><strong>La inspiración de Satoshi Tajiri:</strong> A finales de los años 70, un joven japonés llamado <strong>Satoshi Tajiri</strong> pasaba sus tardes explorando estanques, bosques y campos en Machida, a las afueras de Tokio, coleccionando insectos y estudiando su comportamiento. A medida que la ciudad se urbanizaba y los espacios verdes desaparecían, Tajiri quiso crear un videojuego que permitiera a los niños experimentar esa misma emoción de descubrir, capturar e intercambiar criaturas.</p>
-                    <p><strong>El Cable Link de Game Boy:</strong> Cuando Nintendo lanzó la consola portátil Game Boy con el Cable Link para conectar dos consolas, Tajiri imaginó insectos viajando a través del cable de un jugador a otro. Así nació el concepto de <em>Capsule Monsters</em>, que luego pasó a llamarse <strong>Pocket Monsters (Pokémon)</strong>.</p>
-                    <p><strong>Lanzamiento histórico (1996):</strong> Tras seis años de desarrollo liderados por el estudio <strong>Game Freak</strong>, junto al diseñador artístico <strong>Ken Sugimori</strong> (quien ilustró a los primeros 151 Pokémon) y el respaldo de <strong>Shigeru Miyamoto</strong> y Nintendo, el <strong>27 de febrero de 1996</strong> salieron a la venta en Japón <em>Pokémon Rojo</em> y <em>Pokémon Verde</em>.</p>
-                </div>
+        <div class="grid-atributos">
+          <article class="tarjeta-atributo">
+            <span class="tarjeta-atributo__indice">01</span>
+            <h3 class="tarjeta-atributo__titulo">Titanio Grado Aeroespacial</h3>
+            <p class="tarjeta-atributo__texto">
+              Chasis laminado en frío de origen japonés con baño de oro de 18 quilates y bisagras micrométricas sin tornillos que conservan su tensión durante décadas.
+            </p>
+          </article>
 
-                <h2>Los Creadores y Pilares de la Franquicia</h2>
-                <div class="grid-cards">
-                    <article class="card">
-                        <span class="badge-type">Creador Original</span>
-                        <h3>Satoshi Tajiri</h3>
-                        <p>Fundador de Game Freak y mente maestra detrás del concepto de captura, entrenamiento e intercambio entre jugadores mediante el Cable Link.</p>
-                    </article>
-                    <article class="card">
-                        <span class="badge-type">Director de Arte</span>
-                        <h3>Ken Sugimori</h3>
-                        <p>Amigo cercano de Tajiri y responsable de diseñar y dar identidad visual a las primeras generaciones de criaturas, entrenadores y líderes de gimnasio.</p>
-                    </article>
-                    <article class="card">
-                        <span class="badge-type">Mentor y Productor</span>
-                        <h3>Shigeru Miyamoto</h3>
-                        <p>Leyenda de Nintendo que apoyó el proyecto durante sus años más difíciles y sugirió lanzar dos versiones distintas para fomentar el intercambio.</p>
-                    </article>
-                    <article class="card">
-                        <span class="badge-type">Banda Sonora</span>
-                        <h3>Junichi Masuda</h3>
-                        <p>Compositor de las melodías clásicas de 8 bits de Kanto y posterior director de múltiples entregas principales de la saga.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
+          <article class="tarjeta-atributo">
+            <span class="tarjeta-atributo__indice">02</span>
+            <h3 class="tarjeta-atributo__titulo">Cristal Mineral Polarizado</h3>
+            <p class="tarjeta-atributo__texto">
+              Óptica tallada con precisión suiza y dieciséis capas antirreflejantes hidrofóbicas que eliminan distorsiones periféricas y filtran el espectro ultravioleta total.
+            </p>
+          </article>
 
-        <section class="section">
-            <div class="container">
-                <h2>Explora las 18 Secciones del Sitio</h2>
-                <div class="grid-cards">
-                    <a href="tipos.html" class="card">
-                        <span class="badge-type">Página 2</span>
-                        <h3>Tipos y Súper Eficaces</h3>
-                        <p>Tabla de fortalezas, debilidades e inmunidades elementales en combate.</p>
-                    </a>
-                    <a href="habilidades.html" class="card">
-                        <span class="badge-type">Página 3</span>
-                        <h3>Habilidades</h3>
-                        <p>Efectos pasivos que cambian climas, estadísticas e inmunidades.</p>
-                    </a>
-                    <a href="regiones.html" class="card">
-                        <span class="badge-type">Página 4</span>
-                        <h3>Mapas y Regiones</h3>
-                        <p>Geografía, rutas, ciudades y ligas de cada región del mundo Pokémon.</p>
-                    </a>
-                    <a href="generaciones.html" class="card">
-                        <span class="badge-type">Página 5</span>
-                        <h3>Generaciones</h3>
-                        <p>Evolución desde la 1.ª hasta la 9.ª generación, iniciales y mecánicas.</p>
-                    </a>
-                    <a href="naturalezas.html" class="card">
-                        <span class="badge-type">Página 6</span>
-                        <h3>Naturalezas</h3>
-                        <p>Cómo funcionan las 25 naturalezas y cómo modifican las estadísticas.</p>
-                    </a>
-                    <a href="historias.html" class="card">
-                        <span class="badge-type">Página 7</span>
-                        <h3>Historias y Mitología</h3>
-                        <p>Historia real de los videojuegos, leyendas de creación y tramas regionales.</p>
-                    </a>
-                    <a href="movimientos.html" class="card">
-                        <span class="badge-type">Página 8</span>
-                        <h3>Movimientos</h3>
-                        <p>Categorías físicas, especiales y de estado, STAB, prioridad y precisión.</p>
-                    </a>
-                    <a href="objetos.html" class="card">
-                        <span class="badge-type">Página 9</span>
-                        <h3>Objetos</h3>
-                        <p>Objetos equipados, bayas, piedras evolutivas y Poké Balls.</p>
-                    </a>
-                    <a href="evoluciones.html" class="card">
-                        <span class="badge-type">Página 10</span>
-                        <h3>Evoluciones</h3>
-                        <p>Métodos por nivel, piedra, intercambio, amistad y condiciones especiales.</p>
-                    </a>
-                    <a href="estrategia.html" class="card">
-                        <span class="badge-type">Página 11</span>
-                        <h3>Estrategia</h3>
-                        <p>IVs, EVs, sinergia con naturalezas y roles competitivos en equipo.</p>
-                    </a>
-                    <a href="glosario.html" class="card">
-                        <span class="badge-type">Página 12</span>
-                        <h3>Glosario</h3>
-                        <p>Definiciones esenciales de términos competitivos y del universo Pokémon.</p>
-                    </a>
-                    <a href="megas.html" class="card">
-                        <span class="badge-type">Página 13</span>
-                        <h3>Megaevoluciones</h3>
-                        <p>Transformación temporal con megapiedras, +100 en stats y nuevas habilidades.</p>
-                    </a>
-                    <a href="movimientos-z.html" class="card">
-                        <span class="badge-type">Página 14</span>
-                        <h3>Movimientos Z</h3>
-                        <p>Brazalete Z, cristales elementales y ataques especiales de un uso.</p>
-                    </a>
-                    <a href="dinamax.html" class="card">
-                        <span class="badge-type">Página 15</span>
-                        <h3>Dinamax y Gigamax</h3>
-                        <p>Tamaño gigante por 3 turnos, aumento de PS y Movimientos Max/Gigamax.</p>
-                    </a>
-                    <a href="teracristal.html" class="card">
-                        <span class="badge-type">Página 16</span>
-                        <h3>Teracristalización</h3>
-                        <p>Cambio de tipo defensivo y ofensivo, bonificación STAB y Orbe Teracristal.</p>
-                    </a>
-                    <a href="legendarios.html" class="card">
-                        <span class="badge-type">Página 17</span>
-                        <h3>Legendarios y Singulares</h3>
-                        <p>Entidades míticas, guardianes regionales y Pokémon singulares destacados.</p>
-                    </a>
-                    <a href="equipos.html" class="card">
-                        <span class="badge-type">Página 18</span>
-                        <h3>Equipos Villanos</h3>
-                        <p>Organizaciones y facciones antagonistas a lo largo de las regiones.</p>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p>PokéEnciclopedia — Página 1 de 18 | Historia y Origen de Pokémon.</p>
+          <article class="tarjeta-atributo">
+            <span class="tarjeta-atributo__indice">03</span>
+            <h3 class="tarjeta-atributo__titulo">Ajuste Anatómico a Medida</h3>
+            <p class="tarjeta-atributo__texto">
+              Puente nasal de cuerno natural pulido a mano y varillas contrapesadas según la morfología craneal exacta de cada cliente en consulta privada.
+            </p>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <section id="coleccion" class="seccion seccion--plata" aria-labelledby="titulo-coleccion">
+      <div class="contenedor">
+        <header class="seccion__encabezado">
+          <span class="etiqueta-seccion">Colección Privada</span>
+          <h2 id="titulo-coleccion" class="titulo-seccion titulo-seccion--oscuro">Monturas Emblemáticas</h2>
+          <div class="linea-dorada" aria-hidden="true"></div>
+          <p class="seccion__descripcion seccion__descripcion--oscura">
+            Series estrictamente limitadas con número de chasis grabado en el interior de la varilla izquierda y estuche de piel becerro cosido a mano.
+          </p>
+        </header>
+
+        <div class="grid-coleccion">
+          <article class="tarjeta-lente">
+            <div class="tarjeta-lente__imagen-caja">
+              <img
+                src="https://picsum.photos/seed/lente-sovereign-gold/700/450"
+                alt="Montura de aviador Sovereign XVIII en titanio y oro cepillado"
+                class="tarjeta-lente__imagen"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-lente__cuerpo">
+              <span class="tarjeta-lente__serie">Serie Aviador · 25 Unidades</span>
+              <h3 class="tarjeta-lente__nombre">Sovereign XVIII</h3>
+              <p class="tarjeta-lente__texto">
+                Doble puente arquitectónico en oro amarillo de 18 quilates, cristal mineral verde humo de 2 mm y terminales recubiertos en cuero de becerro negro.
+              </p>
+              <div class="tarjeta-lente__pie">
+                <span>Calibre 54 · 19 g</span>
+                <span class="tarjeta-lente__precio">Desde $18.500</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-lente">
+            <div class="tarjeta-lente__imagen-caja">
+              <img
+                src="https://picsum.photos/seed/lente-nocturne-titan/700/450"
+                alt="Montura óptica Nocturne Calibre 04 en titanio negro mate"
+                class="tarjeta-lente__imagen"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-lente__cuerpo">
+              <span class="tarjeta-lente__serie">Serie Óptica · 18 Unidades</span>
+              <h3 class="tarjeta-lente__nombre">Nocturne Calibre 04</h3>
+              <p class="tarjeta-lente__texto">
+                Frente geométrico esculpido en bloque de titanio DLC negro absoluto con remaches de platino y lentes asféricas de alto índice antirreflejo nocturno.
+              </p>
+              <div class="tarjeta-lente__pie">
+                <span>Calibre 49 · 14 g</span>
+                <span class="tarjeta-lente__precio">Desde $14.200</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-lente">
+            <div class="tarjeta-lente__imagen-caja">
+              <img
+                src="https://picsum.photos/seed/lente-kronos-horn/700/450"
+                alt="Gafas de sol Kronos Heritage en cuerno natural y oro blanco"
+                class="tarjeta-lente__imagen"
+                loading="lazy"
+              >
+            </div>
+            <div class="tarjeta-lente__cuerpo">
+              <span class="tarjeta-lente__serie">Serie Heritage · 12 Unidades</span>
+              <h3 class="tarjeta-lente__nombre">Kronos Heritage</h3>
+              <p class="tarjeta-lente__texto">
+                Aro frontal tallado en cuerno natural veteado con núcleo interno de oro blanco y cristales fotocromáticos graduables para conducción diurna y crepuscular.
+              </p>
+              <div class="tarjeta-lente__pie">
+                <span>Calibre 51 · 22 g</span>
+                <span class="tarjeta-lente__precio">Desde $22.900</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-pagina__grid">
+        <div>
+          <p class="pie-pagina__marca">Maison <span>Vespera</span></p>
+          <p class="pie-pagina__resumen">
+            Casa independiente de alta óptica consagrada a la creación de monturas irrepetibles y lentes minerales de precisión milimétrica.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Navegación</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">La Casa</a></li>
+            <li><a href="contact.html">Boutiques VIP</a></li>
+            <li><a href="terms.html">Términos y Condiciones</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Marco Legal</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="terms.html#reserva">Política de Reserva</a></li>
+            <li><a href="terms.html#confidencialidad">Confidencialidad Bespoke</a></li>
+            <li><a href="terms.html#garantia">Garantía Vitalicia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Canales Privados</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="contact.html" aria-label="Salon Privado en Mónaco">Salón Mónaco</a></li>
+            <li><a href="contact.html" aria-label="Salon Privado en Dubái">Salón Dubái</a></li>
+            <li><a href="contact.html" aria-label="Salon Privado en Ginebra">Salón Ginebra</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-pagina__inferior">
+        <p>&copy; 2026 Maison Vespera. Todos los derechos reservados.</p>
+        <p>Titanio · Oro 18K · Cristal Mineral</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
