@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extracción y Refinación del Petróleo | PetroGuía</title>
+    <style>
+        :root {
+            --bg-main: #0b0d10;
+            --bg-card: #14171d;
+            --bg-elevated: #1c2029;
+            --accent-amber: #f59e0b;
+            --accent-gold: #fbbf24;
+            --accent-copper: #d97706;
+            --text-main: #f8fafc;
+            --text-muted: #9ca3af;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+            --border-amber: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-opacity='0.08' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M95 190 L106 52 L114 52 L125 190'/%3E%3Cline x1='88' y1='190' x2='132' y2='190'/%3E%3Cline x1='98' y1='155' x2='122' y2='155'/%3E%3Cline x1='101' y1='120' x2='119' y2='120'/%3E%3Cline x1='104' y1='85' x2='116' y2='85'/%3E%3Cpath d='M168 95 C168 95 182 114 182 124 A14 14 0 1 1 154 124 C154 114 168 95 168 95 Z'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.12), transparent 40%),
+                linear-gradient(180deg, #0b0d10 0%, #07080a 100%);
+            background-size: 390px 390px, cover, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 13, 16, 0.96);
+            border-bottom: var(--border-amber);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-amber);
+            font-size: 1.05rem;
+        }
+
+        .subtitle-header {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 6px;
+            background: rgba(20, 23, 29, 0.92);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0b0d10;
+            background: var(--accent-amber);
+            border-color: var(--accent-amber);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2.25rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-amber);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 0.85rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            color: var(--accent-amber);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .visual-card {
+            background: rgba(20, 23, 29, 0.93);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .visual-box {
+            width: 74px;
+            height: 74px;
+            background: var(--bg-elevated);
+            border: var(--border-amber);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .visual-info h3 {
+            font-size: 1.02rem;
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+        }
+
+        .visual-info p {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: rgba(20, 23, 29, 0.93);
+            border: var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        th {
+            background: var(--bg-elevated);
+            color: var(--accent-amber);
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">PetroGuía</a>
+                <span class="subtitle-header">Upstream y Downstream</span>
+            </div>
+            <nav class="nav-strip" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link">1. Origen y Geología</a>
+                <a href="extraccion-refinacion.html" class="nav-link active">2. Extracción y Refinación</a>
+                <a href="derivados-impacto.html" class="nav-link">3. Derivados e Impacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Cadena de Valor</span>
+                <h1>Exploración, Extracción y Refinación</h1>
+                <p class="lead">Desde la localización sísmica a miles de metros de profundidad hasta la separación térmica en refinerías para obtener combustibles y materias primas limpias.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Ejemplos de Operaciones y Equipos Clave</h2>
+                <div class="examples-grid">
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 42L22 10h4l6 32"/>
+                                <line x1="12" y1="42" x2="36" y2="42"/>
+                                <line x1="18" y1="30" x2="30" y2="30"/>
+                                <line x1="20" y1="20" x2="28" y2="20"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Perforación en Tierra (Onshore)</h3>
+                            <p>Torres de perforación y balancines de bombeo ("caballitos") extraen el crudo cuando la presión natural del yacimiento disminuye.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="10" y="16" width="28" height="10" rx="2"/>
+                                <line x1="14" y1="26" x2="14" y2="38"/>
+                                <line x1="34" y1="26" x2="34" y2="38"/>
+                                <path d="M6 38q6-3 12 0t12 0 12 0"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Plataformas Marinas (Offshore)</h3>
+                            <p>Estructuras fijas o flotantes diseñadas para perforar en el lecho marino y aguas ultraprofundas bajo condiciones extremas.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="18" y="6" width="12" height="36" rx="4"/>
+                                <line x1="18" y1="15" x2="30" y2="15"/>
+                                <line x1="18" y1="24" x2="30" y2="24"/>
+                                <line x1="18" y1="33" x2="30" y2="33"/>
+                                <line x1="30" y1="14" x2="38" y2="14"/>
+                                <line x1="30" y1="24" x2="38" y2="24"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Torre de Destilación Fraccionada</h3>
+                            <p>Calienta el crudo a más de 350 °C; los vapores suben y se condensan en distintos platos según su punto de ebullición.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 28h32M8 20h32"/>
+                                <circle cx="16" cy="24" r="2"/>
+                                <circle cx="32" cy="24" r="2"/>
+                                <path d="M14 14l4 6M34 34l-4-6"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Oleoductos y Buques Petroleros</h3>
+                            <p>Redes de tuberías de acero y superpetroleros trasladan millones de barriles diarios desde los campos hasta las refinerías.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Fracciones Obtenidas en la Refinería</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Temperatura</th>
+                                <th>Fracción</th>
+                                <th>Uso Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>&lt; 40 °C</strong></td>
+                                <td>Gases licuados (GLP)</td>
+                                <td>Gas doméstico, calefacción y materia prima química</td>
+                            </tr>
+                            <tr>
+                                <td><strong>40 °C – 180 °C</strong></td>
+                                <td>Nafta y Gasolina</td>
+                                <td>Combustible para automóviles y producción de plásticos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>180 °C – 250 °C</strong></td>
+                                <td>Queroseno / Jet Fuel</td>
+                                <td>Combustible para aviación comercial</td>
+                            </tr>
+                            <tr>
+                                <td><strong>250 °C – 350 °C</strong></td>
+                                <td>Diésel / Gasóleo</td>
+                                <td>Transporte pesado, barcos y generadores eléctricos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>&gt; 350 °C</strong></td>
+                                <td>Residuos pesados y Asfalto</td>
+                                <td>Pavimentación de carreteras, lubricantes y ceras</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> | Página 2 de 3 • PetroGuía.</p>
+        </div>
+    </footer>
+</body>
+</html>
