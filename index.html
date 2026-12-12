@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokéEnciclopedia | Historia y Origen de Pokémon</title>
+    <title>PetroGuía | El Mundo del Petróleo</title>
     <style>
         :root {
-            --bg-main: #0c0f14;
-            --bg-card: #151a22;
-            --bg-elevated: #1d2430;
-            --accent-red: #ef5350;
-            --accent-gold: #ffcb05;
-            --accent-blue: #3b4cca;
-            --text-main: #f4f6f9;
-            --text-muted: #b0b8c5;
-            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
-            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+            --bg-main: #0b0d10;
+            --bg-card: #14171d;
+            --bg-elevated: #1c2029;
+            --accent-amber: #f59e0b;
+            --accent-gold: #fbbf24;
+            --accent-copper: #d97706;
+            --text-main: #f8fafc;
+            --text-muted: #9ca3af;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+            --border-amber: 1px solid rgba(245, 158, 11, 0.45);
         }
 
         *,
@@ -31,13 +31,13 @@
             color: var(--text-main);
             font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
             line-height: 1.65;
-            /* Símbolo de Pokébola en el fondo de la página */
+            /* Fondo temático de torre petrolera (derrick), balancín y gotas de crudo */
             background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='110' cy='110' r='82' stroke='%23ffcb05' stroke-opacity='0.09' stroke-width='4'/%3E%3Cpath d='M28 110 A82 82 0 0 1 192 110' stroke='%23ef5350' stroke-opacity='0.10' stroke-width='4'/%3E%3Cline x1='28' y1='110' x2='86' y2='110' stroke='%23ffcb05' stroke-opacity='0.10' stroke-width='4'/%3E%3Cline x1='134' y1='110' x2='192' y2='110' stroke='%23ffcb05' stroke-opacity='0.10' stroke-width='4'/%3E%3Ccircle cx='110' cy='110' r='24' fill='%230c0f14' fill-opacity='0.55' stroke='%23ffcb05' stroke-opacity='0.13' stroke-width='4'/%3E%3Ccircle cx='110' cy='110' r='11' stroke='%23ffcb05' stroke-opacity='0.15' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E"),
-                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
-                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
-                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
-            background-size: 380px 380px, cover, cover, cover;
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-opacity='0.09' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M95 190 L106 52 L114 52 L125 190'/%3E%3Cline x1='88' y1='190' x2='132' y2='190'/%3E%3Cline x1='98' y1='155' x2='122' y2='155'/%3E%3Cline x1='101' y1='120' x2='119' y2='120'/%3E%3Cline x1='104' y1='85' x2='116' y2='85'/%3E%3Cline x1='98' y1='155' x2='119' y2='120'/%3E%3Cline x1='122' y1='155' x2='101' y2='120'/%3E%3Cline x1='101' y1='120' x2='116' y2='85'/%3E%3Cline x1='119' y1='120' x2='104' y2='85'/%3E%3Cpath d='M168 95 C168 95 182 114 182 124 A14 14 0 1 1 154 124 C154 114 168 95 168 95 Z'/%3E%3Cpath d='M52 62 C52 62 62 76 62 84 A10 10 0 1 1 42 84 C42 76 52 62 52 62 Z'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.14), transparent 38%),
+                radial-gradient(circle at 82% 22%, rgba(217, 119, 6, 0.12), transparent 42%),
+                linear-gradient(180deg, #0b0d10 0%, #07080a 100%);
+            background-size: 390px 390px, cover, cover, cover;
             background-repeat: repeat, no-repeat, no-repeat, no-repeat;
             background-attachment: fixed;
             min-height: 100vh;
@@ -50,7 +50,7 @@
 
         .container {
             width: 92%;
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
         }
 
@@ -58,8 +58,8 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(12, 15, 20, 0.96);
-            border-bottom: var(--border-gold);
+            background: rgba(11, 13, 16, 0.96);
+            border-bottom: var(--border-amber);
             padding: 1rem 0;
         }
 
@@ -75,22 +75,27 @@
             font-weight: 800;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--accent-gold);
+            color: var(--accent-amber);
             font-size: 1.05rem;
+        }
+
+        .subtitle-header {
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         .nav-strip {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
+            gap: 0.5rem;
             margin-top: 0.85rem;
         }
 
         .nav-link {
-            font-size: 0.78rem;
-            padding: 0.35rem 0.65rem;
+            font-size: 0.82rem;
+            padding: 0.42rem 0.85rem;
             border-radius: 6px;
-            background: rgba(21, 26, 34, 0.92);
+            background: rgba(20, 23, 29, 0.92);
             border: var(--border-subtle);
             color: var(--text-muted);
             transition: all 0.2s ease;
@@ -98,9 +103,9 @@
 
         .nav-link:hover,
         .nav-link.active {
-            color: #0c0f14;
-            background: var(--accent-gold);
-            border-color: var(--accent-gold);
+            color: #0b0d10;
+            background: var(--accent-amber);
+            border-color: var(--accent-amber);
             font-weight: 700;
         }
 
@@ -114,13 +119,13 @@
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: var(--accent-gold);
+            color: var(--accent-amber);
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
         h1 {
-            font-size: 1.9rem;
+            font-size: 1.95rem;
             line-height: 1.2;
             margin-bottom: 0.85rem;
         }
@@ -139,44 +144,66 @@
         h2 {
             font-size: 1.35rem;
             margin-bottom: 1rem;
-            color: var(--accent-gold);
+            color: var(--accent-amber);
         }
 
-        .story-box {
-            background: rgba(21, 26, 34, 0.92);
+        .info-box {
+            background: rgba(20, 23, 29, 0.93);
             border: var(--border-subtle);
             border-radius: 10px;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
         }
 
-        .story-box p {
+        .info-box p {
             color: var(--text-muted);
             margin-bottom: 0.85rem;
             font-size: 0.95rem;
         }
 
-        .story-box p:last-child {
+        .info-box p:last-child {
             margin-bottom: 0;
+        }
+
+        .diagram-card {
+            background: rgba(20, 23, 29, 0.94);
+            border: var(--border-amber);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .diagram-card svg {
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            margin: 0 auto 0.75rem;
+            display: block;
+        }
+
+        .diagram-caption {
+            font-size: 0.88rem;
+            color: var(--text-muted);
         }
 
         .grid-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.1rem;
+            gap: 1.15rem;
         }
 
         .card {
             display: block;
-            background: rgba(21, 26, 34, 0.92);
+            background: rgba(20, 23, 29, 0.93);
             border: var(--border-subtle);
             border-radius: 10px;
-            padding: 1.25rem;
+            padding: 1.3rem;
             transition: border-color 0.2s ease, transform 0.2s ease;
         }
 
         .card:hover {
-            border-color: var(--accent-gold);
+            border-color: var(--accent-amber);
             transform: translateY(-2px);
         }
 
@@ -191,17 +218,17 @@
             color: var(--text-muted);
         }
 
-        .badge-type {
+        .badge {
             display: inline-block;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             padding: 0.2rem 0.55rem;
             border-radius: 999px;
             margin-bottom: 0.6rem;
             background: var(--bg-elevated);
-            color: var(--accent-gold);
-            border: var(--border-gold);
+            color: var(--accent-amber);
+            border: var(--border-amber);
         }
 
         .site-footer {
@@ -215,28 +242,13 @@
     <header class="site-header">
         <div class="container">
             <div class="header-bar">
-                <a href="index.html" class="brand">PokéEnciclopedia</a>
-                <span>Origen, Historia y Enciclopedia</span>
+                <a href="index.html" class="brand">PetroGuía</a>
+                <span class="subtitle-header">Enciclopedia de la Industria Petrolera</span>
             </div>
-            <nav class="nav-strip" aria-label="Secciones Pokémon">
-                <a href="index.html" class="nav-link active">1. Inicio</a>
-                <a href="tipos.html" class="nav-link">2. Tipos</a>
-                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
-                <a href="regiones.html" class="nav-link">4. Regiones</a>
-                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
-                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
-                <a href="historias.html" class="nav-link">7. Historias</a>
-                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
-                <a href="objetos.html" class="nav-link">9. Objetos</a>
-                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
-                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
-                <a href="glosario.html" class="nav-link">12. Glosario</a>
-                <a href="megas.html" class="nav-link">13. Megas</a>
-                <a href="movimientos-z.html" class="nav-link">14. Mov. Z</a>
-                <a href="dinamax.html" class="nav-link">15. Dinamax</a>
-                <a href="teracristal.html" class="nav-link">16. Teracristal</a>
-                <a href="legendarios.html" class="nav-link">17. Legendarios</a>
-                <a href="equipos.html" class="nav-link">18. Equipos</a>
+            <nav class="nav-strip" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link active">1. Origen y Geología</a>
+                <a href="extraccion-refinacion.html" class="nav-link">2. Extracción y Refinación</a>
+                <a href="derivados-impacto.html" class="nav-link">3. Derivados e Impacto</a>
             </nav>
         </div>
     </header>
@@ -244,42 +256,64 @@
     <main>
         <section class="hero-banner">
             <div class="container">
-                <span class="tag">El Origen de una Leyenda</span>
-                <h1>¿Cómo Nació Pokémon y Quién lo Creó?</h1>
-                <p class="lead">De la infancia recolectando insectos en los bosques de Tokio a convertirse en la franquicia multimedia más grande del planeta.</p>
+                <span class="tag">Recurso Energético Global</span>
+                <h1>¿Qué es el Petróleo y Cómo se Formó?</h1>
+                <p class="lead">Conocido históricamente como el "oro negro", el petróleo es una mezcla natural de hidrocarburos formada hace millones de años bajo la corteza terrestre que impulsó la revolución industrial y el transporte moderno.</p>
             </div>
         </section>
 
         <section class="section">
             <div class="container">
-                <h2>La Historia Detrás del Juego</h2>
-                <div class="story-box">
-                    <p><strong>La inspiración de Satoshi Tajiri:</strong> A finales de los años 70, un joven japonés llamado <strong>Satoshi Tajiri</strong> pasaba sus tardes explorando estanques, bosques y campos en Machida, a las afueras de Tokio, coleccionando insectos y estudiando su comportamiento. A medida que la ciudad se urbanizaba y los espacios verdes desaparecían, Tajiri quiso crear un videojuego que permitiera a los niños experimentar esa misma emoción de descubrir, capturar e intercambiar criaturas.</p>
-                    <p><strong>El Cable Link de Game Boy:</strong> Cuando Nintendo lanzó la consola portátil Game Boy con el Cable Link para conectar dos consolas, Tajiri imaginó insectos viajando a través del cable de un jugador a otro. Así nació el concepto de <em>Capsule Monsters</em>, que luego pasó a llamarse <strong>Pocket Monsters (Pokémon)</strong>.</p>
-                    <p><strong>Lanzamiento histórico (1996):</strong> Tras seis años de desarrollo liderados por el estudio <strong>Game Freak</strong>, junto al diseñador artístico <strong>Ken Sugimori</strong> (quien ilustró a los primeros 151 Pokémon) y el respaldo de <strong>Shigeru Miyamoto</strong> y Nintendo, el <strong>27 de febrero de 1996</strong> salieron a la venta en Japón <em>Pokémon Rojo</em> y <em>Pokémon Verde</em>.</p>
+                <h2>Origen Geológico e Historia</h2>
+                <div class="info-box">
+                    <p><strong>Formación hace millones de años:</strong> El petróleo se originó a partir de restos microscópicos de plancton, algas y materia orgánica marina sepultados en el fondo de antiguos océanos. Bajo capas de sedimentos, altas presiones y temperaturas entre 60 °C y 150 °C (la llamada <em>ventana del petróleo</em>), esa materia se transformó en kerógeno y luego en hidrocarburos líquidos y gaseosos.</p>
+                    <p><strong>La trampa geológica:</strong> Al ser menos denso que el agua subterránea, el crudo migra hacia arriba a través de rocas porosas (roca almacén) hasta quedar atrapado bajo una capa impermeable (roca sello), formando los yacimientos.</p>
+                    <p><strong>Nacimiento de la industria moderna (1859):</strong> Aunque civilizaciones antiguas usaban betún natural para impermeabilizar embarcaciones, la era moderna comenzó en 1859 cuando Edwin Drake perforó el primer pozo comercial en Pensilvania, seguido poco después por el desarrollo de grandes cuencas petroleras como la del Lago de Maracaibo en Venezuela y Oriente Medio.</p>
                 </div>
 
-                <h2>Los Creadores y Pilares de la Franquicia</h2>
+                <h2>Esquema de un Yacimiento Petrolífero</h2>
+                <div class="diagram-card">
+                    <svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corte geológico de un yacimiento de petróleo">
+                        <!-- Superficie y torre -->
+                        <line x1="30" y1="55" x2="530" y2="55" stroke="#9ca3af" stroke-width="2"/>
+                        <path d="M268 55 L276 16 L284 16 L292 55" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+                        <line x1="272" y1="36" x2="288" y2="36" stroke="#fbbf24" stroke-width="1.5"/>
+                        <!-- Capa impermeable (Roca sello) -->
+                        <path d="M40 115 Q280 72 520 115 L520 132 Q280 90 40 132 Z" fill="#374151" stroke="#9ca3af" stroke-width="1.5"/>
+                        <!-- Bolsa de gas -->
+                        <path d="M175 112 Q280 92 385 112 L365 125 Q280 110 195 125 Z" fill="#fbbf24" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.5"/>
+                        <!-- Bolsa de petróleo -->
+                        <path d="M120 135 Q280 112 440 135 L465 162 Q280 148 95 162 Z" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="2"/>
+                        <!-- Capa de agua salada -->
+                        <path d="M70 164 Q280 150 490 164 L510 195 L50 195 Z" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.5"/>
+                        <!-- Tubería de perforación -->
+                        <line x1="280" y1="16" x2="280" y2="148" stroke="#f8fafc" stroke-width="3"/>
+                        <!-- Etiquetas -->
+                        <text x="305" y="34" fill="#fbbf24" font-size="12" font-family="sans-serif" font-weight="bold">Torre de Perforación</text>
+                        <text x="65" y="96" fill="#d1d5db" font-size="12" font-family="sans-serif" font-weight="bold">Roca Sello (Impermeable)</text>
+                        <text x="242" y="114" fill="#fde68a" font-size="11" font-family="sans-serif" font-weight="bold">Gas Natural</text>
+                        <text x="235" y="146" fill="#fef3c7" font-size="12" font-family="sans-serif" font-weight="bold">Crudo (Petróleo)</text>
+                        <text x="235" y="182" fill="#7dd3fc" font-size="12" font-family="sans-serif" font-weight="bold">Acuífero Subterráneo</text>
+                    </svg>
+                    <p class="diagram-caption">Disposición natural por densidad dentro de una trampa anticlinal: gas arriba, petróleo en el centro y agua en la base.</p>
+                </div>
+
+                <h2>Clasificación del Crudo</h2>
                 <div class="grid-cards">
                     <article class="card">
-                        <span class="badge-type">Creador Original</span>
-                        <h3>Satoshi Tajiri</h3>
-                        <p>Fundador de Game Freak y mente maestra detrás del concepto de captura, entrenamiento e intercambio entre jugadores mediante el Cable Link.</p>
+                        <span class="badge">Densidad • Grados API</span>
+                        <h3>Crudo Ligero vs. Pesado</h3>
+                        <p>Se mide en grados API. El crudo ligero (&gt; 31.1° API) fluye con facilidad y rinde más gasolina; el pesado y extrapesado (&lt; 22.3° API) es más viscoso y requiere mayor procesamiento.</p>
                     </article>
                     <article class="card">
-                        <span class="badge-type">Director de Arte</span>
-                        <h3>Ken Sugimori</h3>
-                        <p>Amigo cercano de Tajiri y responsable de diseñar y dar identidad visual a las primeras generaciones de criaturas, entrenadores y líderes de gimnasio.</p>
+                        <span class="badge">Pureza Química</span>
+                        <h3>Crudo Dulce vs. Agrio</h3>
+                        <p>Si contiene menos de 0.5 % de azufre se denomina <strong>dulce</strong> (más fácil y limpio de refinar); si supera ese porcentaje se clasifica como <strong>agrio</strong>.</p>
                     </article>
                     <article class="card">
-                        <span class="badge-type">Mentor y Productor</span>
-                        <h3>Shigeru Miyamoto</h3>
-                        <p>Leyenda de Nintendo que apoyó el proyecto durante sus años más difíciles y sugirió lanzar dos versiones distintas para fomentar el intercambio.</p>
-                    </article>
-                    <article class="card">
-                        <span class="badge-type">Banda Sonora</span>
-                        <h3>Junichi Masuda</h3>
-                        <p>Compositor de las melodías clásicas de 8 bits de Kanto y posterior director de múltiples entregas principales de la saga.</p>
+                        <span class="badge">Mercados Globales</span>
+                        <h3>Crudos de Referencia</h3>
+                        <p>Los precios internacionales toman como guía marcadores como el <strong>WTI</strong> (West Texas Intermediate), el <strong>Brent</strong> (Mar del Norte) y la cesta <strong>OPEP</strong>.</p>
                     </article>
                 </div>
             </div>
@@ -287,92 +321,17 @@
 
         <section class="section">
             <div class="container">
-                <h2>Explora las 18 Secciones del Sitio</h2>
+                <h2>Explora las Demás Secciones</h2>
                 <div class="grid-cards">
-                    <a href="tipos.html" class="card">
-                        <span class="badge-type">Página 2</span>
-                        <h3>Tipos y Súper Eficaces</h3>
-                        <p>Tabla de fortalezas, debilidades e inmunidades elementales en combate.</p>
+                    <a href="extraccion-refinacion.html" class="card">
+                        <span class="badge">Página 2 de 3</span>
+                        <h3>Extracción y Refinación</h3>
+                        <p>Cómo se perforan pozos en tierra y mar, y cómo funciona la torre de destilación fraccionada.</p>
                     </a>
-                    <a href="habilidades.html" class="card">
-                        <span class="badge-type">Página 3</span>
-                        <h3>Habilidades</h3>
-                        <p>Efectos pasivos que cambian climas, estadísticas e inmunidades.</p>
-                    </a>
-                    <a href="regiones.html" class="card">
-                        <span class="badge-type">Página 4</span>
-                        <h3>Mapas y Regiones</h3>
-                        <p>Geografía, rutas, ciudades y ligas de cada región del mundo Pokémon.</p>
-                    </a>
-                    <a href="generaciones.html" class="card">
-                        <span class="badge-type">Página 5</span>
-                        <h3>Generaciones</h3>
-                        <p>Evolución desde la 1.ª hasta la 9.ª generación, iniciales y mecánicas.</p>
-                    </a>
-                    <a href="naturalezas.html" class="card">
-                        <span class="badge-type">Página 6</span>
-                        <h3>Naturalezas</h3>
-                        <p>Cómo funcionan las 25 naturalezas y cómo modifican las estadísticas.</p>
-                    </a>
-                    <a href="historias.html" class="card">
-                        <span class="badge-type">Página 7</span>
-                        <h3>Historias y Mitología</h3>
-                        <p>Historia real de los videojuegos, leyendas de creación y tramas regionales.</p>
-                    </a>
-                    <a href="movimientos.html" class="card">
-                        <span class="badge-type">Página 8</span>
-                        <h3>Movimientos</h3>
-                        <p>Categorías físicas, especiales y de estado, STAB, prioridad y precisión.</p>
-                    </a>
-                    <a href="objetos.html" class="card">
-                        <span class="badge-type">Página 9</span>
-                        <h3>Objetos</h3>
-                        <p>Objetos equipados, bayas, piedras evolutivas y Poké Balls.</p>
-                    </a>
-                    <a href="evoluciones.html" class="card">
-                        <span class="badge-type">Página 10</span>
-                        <h3>Evoluciones</h3>
-                        <p>Métodos por nivel, piedra, intercambio, amistad y condiciones especiales.</p>
-                    </a>
-                    <a href="estrategia.html" class="card">
-                        <span class="badge-type">Página 11</span>
-                        <h3>Estrategia</h3>
-                        <p>IVs, EVs, sinergia con naturalezas y roles competitivos en equipo.</p>
-                    </a>
-                    <a href="glosario.html" class="card">
-                        <span class="badge-type">Página 12</span>
-                        <h3>Glosario</h3>
-                        <p>Definiciones esenciales de términos competitivos y del universo Pokémon.</p>
-                    </a>
-                    <a href="megas.html" class="card">
-                        <span class="badge-type">Página 13</span>
-                        <h3>Megaevoluciones</h3>
-                        <p>Transformación temporal con megapiedras, +100 en stats y nuevas habilidades.</p>
-                    </a>
-                    <a href="movimientos-z.html" class="card">
-                        <span class="badge-type">Página 14</span>
-                        <h3>Movimientos Z</h3>
-                        <p>Brazalete Z, cristales elementales y ataques especiales de un uso.</p>
-                    </a>
-                    <a href="dinamax.html" class="card">
-                        <span class="badge-type">Página 15</span>
-                        <h3>Dinamax y Gigamax</h3>
-                        <p>Tamaño gigante por 3 turnos, aumento de PS y Movimientos Max/Gigamax.</p>
-                    </a>
-                    <a href="teracristal.html" class="card">
-                        <span class="badge-type">Página 16</span>
-                        <h3>Teracristalización</h3>
-                        <p>Cambio de tipo defensivo y ofensivo, bonificación STAB y Orbe Teracristal.</p>
-                    </a>
-                    <a href="legendarios.html" class="card">
-                        <span class="badge-type">Página 17</span>
-                        <h3>Legendarios y Singulares</h3>
-                        <p>Entidades míticas, guardianes regionales y Pokémon singulares destacados.</p>
-                    </a>
-                    <a href="equipos.html" class="card">
-                        <span class="badge-type">Página 18</span>
-                        <h3>Equipos Villanos</h3>
-                        <p>Organizaciones y facciones antagonistas a lo largo de las regiones.</p>
+                    <a href="derivados-impacto.html" class="card">
+                        <span class="badge">Página 3 de 3</span>
+                        <h3>Derivados e Impacto Ambiental</h3>
+                        <p>Combustibles, plásticos, petroquímica cotidiana y retos hacia energías más limpias.</p>
                     </a>
                 </div>
             </div>
@@ -381,7 +340,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>PokéEnciclopedia — Página 1 de 18 | Historia y Origen de Pokémon.</p>
+            <p>PetroGuía — Página 1 de 3 | Enciclopedia de la Industria Petrolera.</p>
         </div>
     </footer>
 </body>
