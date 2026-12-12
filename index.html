@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokéEnciclopedia | Historia y Origen de Pokémon</title>
+    <title>SportStep | Guía de Calzado Deportivo</title>
     <style>
         :root {
-            --bg-main: #0c0f14;
-            --bg-card: #151a22;
-            --bg-elevated: #1d2430;
-            --accent-red: #ef5350;
-            --accent-gold: #ffcb05;
-            --accent-blue: #3b4cca;
-            --text-main: #f4f6f9;
-            --text-muted: #b0b8c5;
-            --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
-            --border-gold: 1px solid rgba(255, 203, 5, 0.45);
+            --bg-main: #0b0e13;
+            --bg-card: #141923;
+            --bg-elevated: #1c2331;
+            --accent-lime: #a3e635;
+            --accent-cyan: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+            --border-accent: 1px solid rgba(163, 230, 53, 0.45);
         }
 
         *,
@@ -31,12 +30,11 @@
             color: var(--text-main);
             font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
             line-height: 1.65;
-            /* Símbolo de Pokébola en el fondo de la página */
             background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='110' cy='110' r='82' stroke='%23ffcb05' stroke-opacity='0.09' stroke-width='4'/%3E%3Cpath d='M28 110 A82 82 0 0 1 192 110' stroke='%23ef5350' stroke-opacity='0.10' stroke-width='4'/%3E%3Cline x1='28' y1='110' x2='86' y2='110' stroke='%23ffcb05' stroke-opacity='0.10' stroke-width='4'/%3E%3Cline x1='134' y1='110' x2='192' y2='110' stroke='%23ffcb05' stroke-opacity='0.10' stroke-width='4'/%3E%3Ccircle cx='110' cy='110' r='24' fill='%230c0f14' fill-opacity='0.55' stroke='%23ffcb05' stroke-opacity='0.13' stroke-width='4'/%3E%3Ccircle cx='110' cy='110' r='11' stroke='%23ffcb05' stroke-opacity='0.15' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E"),
-                radial-gradient(circle at 15% 10%, rgba(239, 83, 80, 0.14), transparent 35%),
-                radial-gradient(circle at 85% 20%, rgba(59, 76, 202, 0.16), transparent 40%),
-                linear-gradient(180deg, #0c0f14 0%, #090b0f 100%);
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23a3e635' stroke-opacity='0.07' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 145 Q65 145 95 110 L125 85 L155 110 Q180 122 198 130 L198 152 Q110 162 25 152 Z'/%3E%3Cpath d='M32 142 Q110 150 192 142' stroke-dasharray='6 5'/%3E%3Cline x1='115' y1='95' x2='130' y2='106'/%3E%3Cline x1='128' y1='88' x2='142' y2='99'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 15% 10%, rgba(163, 230, 53, 0.12), transparent 36%),
+                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 40%),
+                linear-gradient(180deg, #0b0e13 0%, #080a0e 100%);
             background-size: 380px 380px, cover, cover, cover;
             background-repeat: repeat, no-repeat, no-repeat, no-repeat;
             background-attachment: fixed;
@@ -50,7 +48,7 @@
 
         .container {
             width: 92%;
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
         }
 
@@ -58,8 +56,8 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(12, 15, 20, 0.96);
-            border-bottom: var(--border-gold);
+            background: rgba(11, 14, 19, 0.96);
+            border-bottom: var(--border-accent);
             padding: 1rem 0;
         }
 
@@ -75,22 +73,27 @@
             font-weight: 800;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--accent-gold);
+            color: var(--accent-lime);
             font-size: 1.05rem;
+        }
+
+        .subtitle-header {
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         .nav-strip {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
+            gap: 0.5rem;
             margin-top: 0.85rem;
         }
 
         .nav-link {
-            font-size: 0.78rem;
-            padding: 0.35rem 0.65rem;
+            font-size: 0.82rem;
+            padding: 0.42rem 0.85rem;
             border-radius: 6px;
-            background: rgba(21, 26, 34, 0.92);
+            background: var(--bg-card);
             border: var(--border-subtle);
             color: var(--text-muted);
             transition: all 0.2s ease;
@@ -98,9 +101,9 @@
 
         .nav-link:hover,
         .nav-link.active {
-            color: #0c0f14;
-            background: var(--accent-gold);
-            border-color: var(--accent-gold);
+            color: #0b0e13;
+            background: var(--accent-lime);
+            border-color: var(--accent-lime);
             font-weight: 700;
         }
 
@@ -114,13 +117,13 @@
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: var(--accent-gold);
+            color: var(--accent-lime);
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
         h1 {
-            font-size: 1.9rem;
+            font-size: 1.95rem;
             line-height: 1.2;
             margin-bottom: 0.85rem;
         }
@@ -139,44 +142,44 @@
         h2 {
             font-size: 1.35rem;
             margin-bottom: 1rem;
-            color: var(--accent-gold);
+            color: var(--accent-lime);
         }
 
-        .story-box {
-            background: rgba(21, 26, 34, 0.92);
+        .info-box {
+            background: rgba(20, 25, 35, 0.92);
             border: var(--border-subtle);
             border-radius: 10px;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
         }
 
-        .story-box p {
+        .info-box p {
             color: var(--text-muted);
             margin-bottom: 0.85rem;
             font-size: 0.95rem;
         }
 
-        .story-box p:last-child {
+        .info-box p:last-child {
             margin-bottom: 0;
         }
 
         .grid-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.1rem;
+            gap: 1.15rem;
         }
 
         .card {
             display: block;
-            background: rgba(21, 26, 34, 0.92);
+            background: rgba(20, 25, 35, 0.92);
             border: var(--border-subtle);
             border-radius: 10px;
-            padding: 1.25rem;
+            padding: 1.3rem;
             transition: border-color 0.2s ease, transform 0.2s ease;
         }
 
         .card:hover {
-            border-color: var(--accent-gold);
+            border-color: var(--accent-lime);
             transform: translateY(-2px);
         }
 
@@ -191,17 +194,39 @@
             color: var(--text-muted);
         }
 
-        .badge-type {
+        .badge {
             display: inline-block;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             padding: 0.2rem 0.55rem;
             border-radius: 999px;
             margin-bottom: 0.6rem;
             background: var(--bg-elevated);
-            color: var(--accent-gold);
-            border: var(--border-gold);
+            color: var(--accent-lime);
+            border: var(--border-accent);
+        }
+
+        .diagram-card {
+            background: rgba(20, 25, 35, 0.94);
+            border: var(--border-accent);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .diagram-card svg {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            margin: 0 auto 0.75rem;
+            display: block;
+        }
+
+        .diagram-caption {
+            font-size: 0.88rem;
+            color: var(--text-muted);
         }
 
         .site-footer {
@@ -215,28 +240,13 @@
     <header class="site-header">
         <div class="container">
             <div class="header-bar">
-                <a href="index.html" class="brand">PokéEnciclopedia</a>
-                <span>Origen, Historia y Enciclopedia</span>
+                <a href="index.html" class="brand">SportStep</a>
+                <span class="subtitle-header">Enciclopedia del Calzado Deportivo</span>
             </div>
-            <nav class="nav-strip" aria-label="Secciones Pokémon">
-                <a href="index.html" class="nav-link active">1. Inicio</a>
-                <a href="tipos.html" class="nav-link">2. Tipos</a>
-                <a href="habilidades.html" class="nav-link">3. Habilidades</a>
-                <a href="regiones.html" class="nav-link">4. Regiones</a>
-                <a href="generaciones.html" class="nav-link">5. Generaciones</a>
-                <a href="naturalezas.html" class="nav-link">6. Naturalezas</a>
-                <a href="historias.html" class="nav-link">7. Historias</a>
-                <a href="movimientos.html" class="nav-link">8. Movimientos</a>
-                <a href="objetos.html" class="nav-link">9. Objetos</a>
-                <a href="evoluciones.html" class="nav-link">10. Evoluciones</a>
-                <a href="estrategia.html" class="nav-link">11. Estrategia</a>
-                <a href="glosario.html" class="nav-link">12. Glosario</a>
-                <a href="megas.html" class="nav-link">13. Megas</a>
-                <a href="movimientos-z.html" class="nav-link">14. Mov. Z</a>
-                <a href="dinamax.html" class="nav-link">15. Dinamax</a>
-                <a href="teracristal.html" class="nav-link">16. Teracristal</a>
-                <a href="legendarios.html" class="nav-link">17. Legendarios</a>
-                <a href="equipos.html" class="nav-link">18. Equipos</a>
+            <nav class="nav-strip" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link active">1. Inicio y Anatomía</a>
+                <a href="tipos-calzado.html" class="nav-link">2. Tipos por Deporte</a>
+                <a href="tecnologias.html" class="nav-link">3. Tecnologías y Guía</a>
             </nav>
         </div>
     </header>
@@ -244,42 +254,67 @@
     <main>
         <section class="hero-banner">
             <div class="container">
-                <span class="tag">El Origen de una Leyenda</span>
-                <h1>¿Cómo Nació Pokémon y Quién lo Creó?</h1>
-                <p class="lead">De la infancia recolectando insectos en los bosques de Tokio a convertirse en la franquicia multimedia más grande del planeta.</p>
+                <span class="tag">Ingeniería del Movimiento</span>
+                <h1>El Mundo de los Zapatos y Calzado Deportivo</h1>
+                <p class="lead">Desde las primeras suelas de caucho vulcanizado en el siglo XIX hasta las espumas ultraligeras con placa de fibra de carbono: descubre cómo está construido un zapato deportivo y cómo potencia el rendimiento.</p>
             </div>
         </section>
 
         <section class="section">
             <div class="container">
-                <h2>La Historia Detrás del Juego</h2>
-                <div class="story-box">
-                    <p><strong>La inspiración de Satoshi Tajiri:</strong> A finales de los años 70, un joven japonés llamado <strong>Satoshi Tajiri</strong> pasaba sus tardes explorando estanques, bosques y campos en Machida, a las afueras de Tokio, coleccionando insectos y estudiando su comportamiento. A medida que la ciudad se urbanizaba y los espacios verdes desaparecían, Tajiri quiso crear un videojuego que permitiera a los niños experimentar esa misma emoción de descubrir, capturar e intercambiar criaturas.</p>
-                    <p><strong>El Cable Link de Game Boy:</strong> Cuando Nintendo lanzó la consola portátil Game Boy con el Cable Link para conectar dos consolas, Tajiri imaginó insectos viajando a través del cable de un jugador a otro. Así nació el concepto de <em>Capsule Monsters</em>, que luego pasó a llamarse <strong>Pocket Monsters (Pokémon)</strong>.</p>
-                    <p><strong>Lanzamiento histórico (1996):</strong> Tras seis años de desarrollo liderados por el estudio <strong>Game Freak</strong>, junto al diseñador artístico <strong>Ken Sugimori</strong> (quien ilustró a los primeros 151 Pokémon) y el respaldo de <strong>Shigeru Miyamoto</strong> y Nintendo, el <strong>27 de febrero de 1996</strong> salieron a la venta en Japón <em>Pokémon Rojo</em> y <em>Pokémon Verde</em>.</p>
+                <h2>Evolución del Calzado Deportivo</h2>
+                <div class="info-box">
+                    <p><strong>Los primeros pasos (Siglo XIX):</strong> El calzado deportivo nació cuando la vulcanización del caucho permitió crear suelas flexibles y silenciosas (conocidas originalmente como <em>plimsolls</em>), pensadas para jugar tenis y croquet sin dañar el césped.</p>
+                    <p><strong>La era del atletismo moderno (1920 - 1970):</strong> Con el auge de los Juegos Olímpicos surgieron zapatillas especializadas con clavos para pista, entresuelas acolchadas de espuma EVA y cortes altos para proteger el tobillo en baloncesto.</p>
+                    <p><strong>Revolución biomecánica actual:</strong> Hoy en día, cada disciplina deportiva exige una geometría distinta: desde zapatillas de <em>running</em> con máximo retorno de energía hasta modelos planos de entrenamiento de fuerza para garantizar estabilidad bajo carga.</p>
                 </div>
 
-                <h2>Los Creadores y Pilares de la Franquicia</h2>
+                <h2>Anatomía de un Zapato Deportivo</h2>
+                <div class="diagram-card">
+                    <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de las partes de un zapato deportivo">
+                        <!-- Suela exterior -->
+                        <path d="M45 175 Q275 186 510 175 L515 186 Q275 198 40 186 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+                        <!-- Entresuela -->
+                        <path d="M48 154 Q275 164 504 156 L510 175 Q275 186 45 175 Z" fill="#a3e635" fill-opacity="0.28" stroke="#a3e635" stroke-width="2"/>
+                        <!-- Upper / Corte superior -->
+                        <path d="M56 154 L76 82 Q105 98 148 92 L225 66 L325 112 Q425 120 498 142 L504 156 Q275 164 48 154 Z" fill="#1c2331" stroke="#f8fafc" stroke-width="2"/>
+                        <!-- Cordones -->
+                        <line x1="235" y1="78" x2="255" y2="90" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="262" y1="88" x2="282" y2="100" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="289" y1="98" x2="309" y2="110" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Etiquetas -->
+                        <text x="85" y="55" fill="#f8fafc" font-size="13" font-family="sans-serif" font-weight="bold">1. Collarín y Contrafuerte</text>
+                        <line x1="115" y1="62" x2="95" y2="95" stroke="#94a3b8" stroke-dasharray="3 3"/>
+                        <text x="275" y="48" fill="#a3e635" font-size="13" font-family="sans-serif" font-weight="bold">2. Upper (Malla Transpirable)</text>
+                        <line x1="310" y1="55" x2="295" y2="92" stroke="#94a3b8" stroke-dasharray="3 3"/>
+                        <text x="365" y="92" fill="#f8fafc" font-size="13" font-family="sans-serif" font-weight="bold">3. Puntera (Toe Box)</text>
+                        <line x1="415" y1="98" x2="435" y2="128" stroke="#94a3b8" stroke-dasharray="3 3"/>
+                        <text x="65" y="210" fill="#a3e635" font-size="13" font-family="sans-serif" font-weight="bold">4. Entresuela (Amortiguación)</text>
+                        <text x="315" y="210" fill="#38bdf8" font-size="13" font-family="sans-serif" font-weight="bold">5. Suela Exterior (Tracción)</text>
+                    </svg>
+                    <p class="diagram-caption">Estructura fundamental dividida en corte superior (Upper), entresuela amortiguadora y suela de tracción.</p>
+                </div>
+
                 <div class="grid-cards">
                     <article class="card">
-                        <span class="badge-type">Creador Original</span>
-                        <h3>Satoshi Tajiri</h3>
-                        <p>Fundador de Game Freak y mente maestra detrás del concepto de captura, entrenamiento e intercambio entre jugadores mediante el Cable Link.</p>
+                        <span class="badge">Parte Superior</span>
+                        <h3>Upper y Puntera</h3>
+                        <p>Fabricado en malla técnica (<em>engineered mesh</em>), tejido <em>knit</em> o cuero sintético. Envuelve el pie, permite ventilación y evita deslizamientos internos.</p>
                     </article>
                     <article class="card">
-                        <span class="badge-type">Director de Arte</span>
-                        <h3>Ken Sugimori</h3>
-                        <p>Amigo cercano de Tajiri y responsable de diseñar y dar identidad visual a las primeras generaciones de criaturas, entrenadores y líderes de gimnasio.</p>
+                        <span class="badge">Núcleo</span>
+                        <h3>Entresuela (Midsole)</h3>
+                        <p>Es el corazón del zapato: absorbe el impacto de cada pisada y devuelve energía mediante espumas como EVA, TPU expandido o PEBA.</p>
                     </article>
                     <article class="card">
-                        <span class="badge-type">Mentor y Productor</span>
-                        <h3>Shigeru Miyamoto</h3>
-                        <p>Leyenda de Nintendo que apoyó el proyecto durante sus años más difíciles y sugirió lanzar dos versiones distintas para fomentar el intercambio.</p>
+                        <span class="badge">Contacto</span>
+                        <h3>Suela Exterior (Outsole)</h3>
+                        <p>Capa de caucho de alta resistencia a la abrasión con patrones de dibujo específicos para agarrar en asfalto, duela, tierra o césped.</p>
                     </article>
                     <article class="card">
-                        <span class="badge-type">Banda Sonora</span>
-                        <h3>Junichi Masuda</h3>
-                        <p>Compositor de las melodías clásicas de 8 bits de Kanto y posterior director de múltiples entregas principales de la saga.</p>
+                        <span class="badge">Soporte</span>
+                        <h3>Contrafuerte y Drop</h3>
+                        <p>El contrafuerte estabiliza el talón, mientras que el <strong>drop</strong> mide la diferencia de altura en milímetros entre el talón y la puntera.</p>
                     </article>
                 </div>
             </div>
@@ -287,92 +322,17 @@
 
         <section class="section">
             <div class="container">
-                <h2>Explora las 18 Secciones del Sitio</h2>
+                <h2>Continúa Explorando el Sitio</h2>
                 <div class="grid-cards">
-                    <a href="tipos.html" class="card">
-                        <span class="badge-type">Página 2</span>
-                        <h3>Tipos y Súper Eficaces</h3>
-                        <p>Tabla de fortalezas, debilidades e inmunidades elementales en combate.</p>
+                    <a href="tipos-calzado.html" class="card">
+                        <span class="badge">Página 2 de 3</span>
+                        <h3>Tipos de Calzado por Deporte</h3>
+                        <p>Diferencias entre zapatillas de running, baloncesto, entrenamiento en gimnasio, fútbol y trail.</p>
                     </a>
-                    <a href="habilidades.html" class="card">
-                        <span class="badge-type">Página 3</span>
-                        <h3>Habilidades</h3>
-                        <p>Efectos pasivos que cambian climas, estadísticas e inmunidades.</p>
-                    </a>
-                    <a href="regiones.html" class="card">
-                        <span class="badge-type">Página 4</span>
-                        <h3>Mapas y Regiones</h3>
-                        <p>Geografía, rutas, ciudades y ligas de cada región del mundo Pokémon.</p>
-                    </a>
-                    <a href="generaciones.html" class="card">
-                        <span class="badge-type">Página 5</span>
-                        <h3>Generaciones</h3>
-                        <p>Evolución desde la 1.ª hasta la 9.ª generación, iniciales y mecánicas.</p>
-                    </a>
-                    <a href="naturalezas.html" class="card">
-                        <span class="badge-type">Página 6</span>
-                        <h3>Naturalezas</h3>
-                        <p>Cómo funcionan las 25 naturalezas y cómo modifican las estadísticas.</p>
-                    </a>
-                    <a href="historias.html" class="card">
-                        <span class="badge-type">Página 7</span>
-                        <h3>Historias y Mitología</h3>
-                        <p>Historia real de los videojuegos, leyendas de creación y tramas regionales.</p>
-                    </a>
-                    <a href="movimientos.html" class="card">
-                        <span class="badge-type">Página 8</span>
-                        <h3>Movimientos</h3>
-                        <p>Categorías físicas, especiales y de estado, STAB, prioridad y precisión.</p>
-                    </a>
-                    <a href="objetos.html" class="card">
-                        <span class="badge-type">Página 9</span>
-                        <h3>Objetos</h3>
-                        <p>Objetos equipados, bayas, piedras evolutivas y Poké Balls.</p>
-                    </a>
-                    <a href="evoluciones.html" class="card">
-                        <span class="badge-type">Página 10</span>
-                        <h3>Evoluciones</h3>
-                        <p>Métodos por nivel, piedra, intercambio, amistad y condiciones especiales.</p>
-                    </a>
-                    <a href="estrategia.html" class="card">
-                        <span class="badge-type">Página 11</span>
-                        <h3>Estrategia</h3>
-                        <p>IVs, EVs, sinergia con naturalezas y roles competitivos en equipo.</p>
-                    </a>
-                    <a href="glosario.html" class="card">
-                        <span class="badge-type">Página 12</span>
-                        <h3>Glosario</h3>
-                        <p>Definiciones esenciales de términos competitivos y del universo Pokémon.</p>
-                    </a>
-                    <a href="megas.html" class="card">
-                        <span class="badge-type">Página 13</span>
-                        <h3>Megaevoluciones</h3>
-                        <p>Transformación temporal con megapiedras, +100 en stats y nuevas habilidades.</p>
-                    </a>
-                    <a href="movimientos-z.html" class="card">
-                        <span class="badge-type">Página 14</span>
-                        <h3>Movimientos Z</h3>
-                        <p>Brazalete Z, cristales elementales y ataques especiales de un uso.</p>
-                    </a>
-                    <a href="dinamax.html" class="card">
-                        <span class="badge-type">Página 15</span>
-                        <h3>Dinamax y Gigamax</h3>
-                        <p>Tamaño gigante por 3 turnos, aumento de PS y Movimientos Max/Gigamax.</p>
-                    </a>
-                    <a href="teracristal.html" class="card">
-                        <span class="badge-type">Página 16</span>
-                        <h3>Teracristalización</h3>
-                        <p>Cambio de tipo defensivo y ofensivo, bonificación STAB y Orbe Teracristal.</p>
-                    </a>
-                    <a href="legendarios.html" class="card">
-                        <span class="badge-type">Página 17</span>
-                        <h3>Legendarios y Singulares</h3>
-                        <p>Entidades míticas, guardianes regionales y Pokémon singulares destacados.</p>
-                    </a>
-                    <a href="equipos.html" class="card">
-                        <span class="badge-type">Página 18</span>
-                        <h3>Equipos Villanos</h3>
-                        <p>Organizaciones y facciones antagonistas a lo largo de las regiones.</p>
+                    <a href="tecnologias.html" class="card">
+                        <span class="badge">Página 3 de 3</span>
+                        <h3>Tecnologías, Talla y Cuidado</h3>
+                        <p>Espumas modernas, placas de carbono, cómo elegir tu talla exacta y cómo limpiarlos sin dañarlos.</p>
                     </a>
                 </div>
             </div>
@@ -381,7 +341,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>PokéEnciclopedia — Página 1 de 18 | Historia y Origen de Pokémon.</p>
+            <p>SportStep — Página 1 de 3 | Enciclopedia del Calzado Deportivo.</p>
         </div>
     </footer>
 </body>
