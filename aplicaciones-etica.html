@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicaciones y Ética de la IA | NexusIA</title>
+    <style>
+        :root {
+            --bg-main: #090b12;
+            --bg-card: #121624;
+            --bg-elevated: #1a2035;
+            --accent-violet: #8b5cf6;
+            --accent-cyan: #22d3ee;
+            --accent-emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+            --border-violet: 1px solid rgba(139, 92, 246, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2322d3ee' stroke-opacity='0.08' stroke-width='1.8'%3E%3Crect x='65' y='65' width='90' height='90' rx='14'/%3E%3Crect x='88' y='88' width='44' height='44' rx='6' stroke='%238b5cf6' stroke-opacity='0.14'/%3E%3Cline x1='85' y1='45' x2='85' y2='65'/%3E%3Cline x1='110' y1='45' x2='110' y2='65'/%3E%3Cline x1='135' y1='45' x2='135' y2='65'/%3E%3Cline x1='85' y1='155' x2='85' y2='175'/%3E%3Cline x1='110' y1='155' x2='110' y2='175'/%3E%3Cline x1='135' y1='155' x2='135' y2='175'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.15), transparent 38%),
+                radial-gradient(circle at 82% 24%, rgba(16, 185, 129, 0.12), transparent 40%),
+                linear-gradient(180deg, #090b12 0%, #06070c 100%);
+            background-size: 380px 380px, cover, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 18, 0.96);
+            border-bottom: var(--border-violet);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            font-size: 1.05rem;
+        }
+
+        .subtitle-header {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 6px;
+            background: rgba(18, 22, 36, 0.92);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #090b12;
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2.25rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 0.85rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .visual-card {
+            background: rgba(18, 22, 36, 0.93);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .visual-box {
+            width: 74px;
+            height: 74px;
+            background: var(--bg-elevated);
+            border: var(--border-violet);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .visual-info h3 {
+            font-size: 1.02rem;
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+        }
+
+        .visual-info p {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+        }
+
+        .guide-box {
+            background: rgba(18, 22, 36, 0.93);
+            border: var(--border-subtle);
+            border-left: 4px solid var(--accent-emerald);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .guide-box h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+
+        .guide-box ul {
+            padding-left: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        .guide-box li {
+            margin-bottom: 0.55rem;
+        }
+
+        .guide-box strong {
+            color: var(--accent-emerald);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">NexusIA</a>
+                <span class="subtitle-header">Impacto, Prompts y Responsabilidad</span>
+            </div>
+            <nav class="nav-strip" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link">1. Qué es e Historia</a>
+                <a href="tipos-modelos.html" class="nav-link">2. Tipos y Modelos</a>
+                <a href="aplicaciones-etica.html" class="nav-link active">3. Aplicaciones y Ética</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Uso Práctico y Ético</span>
+                <h1>Aplicaciones Reales y Uso Responsable de la IA</h1>
+                <p class="lead">La inteligencia artificial ya impulsa avances en salud, desarrollo de software y ciencia, pero exige verificación humana, privacidad de datos y transparencia.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Sectores Transformados por la IA</h2>
+                <div class="examples-grid">
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 16 8 24 16 32"/>
+                                <polyline points="32 16 40 24 32 32"/>
+                                <line x1="27" y1="12" x2="21" y2="36"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Programación y Software</h3>
+                            <p>Asistentes inteligentes sugieren funciones, detectan errores en código HTML, Python o JavaScript y aceleran prototipos.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M24 10v28M10 24h28"/>
+                                <rect x="8" y="8" width="32" height="32" rx="6"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Medicina y Biotecnología</h3>
+                            <p>Análisis temprano de radiografías y predicción del plegamiento de proteínas (como AlphaFold) para diseñar nuevos fármacos.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 18l16-8 16 8-16 8-16-8z"/>
+                                <path d="M14 22v10c0 3 4.5 6 10 6s10-3 10-6V22"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Educación Personalizada</h3>
+                            <p>Tutores adaptativos que explican conceptos paso a paso, traducen materiales y crean ejercicios según el ritmo de cada estudiante.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="24" cy="24" r="14"/>
+                                <path d="M18 24l4 4 8-8"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Seguridad y Ciberseguridad</h3>
+                            <p>Detección en tiempo real de intrusiones en redes, filtrado de correos maliciosos y verificación de identidad digital.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Buenas Prácticas y Retos Éticos</h2>
+                <div class="guide-box">
+                    <h3>Claves para aprovechar la IA con criterio</h3>
+                    <ul>
+                        <li><strong>Evita las alucinaciones:</strong> Los modelos generativos pueden inventar datos con seguridad; contrasta siempre cifras, fechas y citas importantes.</li>
+                        <li><strong>Prompts claros y con contexto:</strong> Indica el objetivo, el formato deseado y el nivel de detalle en lugar de hacer preguntas demasiado ambiguas.</li>
+                        <li><strong>Sesgos algorítmicos:</strong> Si los datos de entrenamiento contienen prejuicios humanos, el modelo puede reproducirlos si no se audita.</li>
+                        <li><strong>Privacidad y derechos de autor:</strong> Nunca compartas contraseñas ni datos personales sensibles en chats públicos y respeta las licencias de obras creativas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> | Página 3 de 3 • NexusIA Completo.</p>
+        </div>
+    </footer>
+</body>
+</html>
