@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Calzado Deportivo | SportStep</title>
+    <style>
+        :root {
+            --bg-main: #0b0e13;
+            --bg-card: #141923;
+            --bg-elevated: #1c2331;
+            --accent-lime: #a3e635;
+            --accent-cyan: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+            --border-accent: 1px solid rgba(163, 230, 53, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(163, 230, 53, 0.12), transparent 40%),
+                linear-gradient(180deg, #0b0e13 0%, #080a0e 100%);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 14, 19, 0.96);
+            border-bottom: var(--border-accent);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-lime);
+            font-size: 1.05rem;
+        }
+
+        .subtitle-header {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0b0e13;
+            background: var(--accent-lime);
+            border-color: var(--accent-lime);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2.25rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-lime);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 0.85rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            color: var(--accent-lime);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .shoe-card {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .shoe-icon {
+            width: 54px;
+            height: 54px;
+            background: var(--bg-elevated);
+            border: var(--border-accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shoe-card h3 {
+            font-size: 1.08rem;
+            color: var(--text-main);
+        }
+
+        .shoe-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-top: 0.35rem;
+            padding-top: 0.65rem;
+            border-top: var(--border-subtle);
+            font-size: 0.84rem;
+            color: var(--text-main);
+        }
+
+        .specs-list li {
+            margin-bottom: 0.3rem;
+        }
+
+        .specs-list strong {
+            color: var(--accent-lime);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        th {
+            background: var(--bg-elevated);
+            color: var(--accent-lime);
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">SportStep</a>
+                <span class="subtitle-header">Categorías por Disciplina</span>
+            </div>
+            <nav class="nav-strip" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link">1. Inicio y Anatomía</a>
+                <a href="tipos-calzado.html" class="nav-link active">2. Tipos por Deporte</a>
+                <a href="tecnologias.html" class="nav-link">3. Tecnologías y Guía</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Especialización Deportiva</span>
+                <h1>Tipos de Zapatos según la Actividad Física</h1>
+                <p class="lead">Cada deporte somete al pie a fuerzas distintas: impacto lineal hacia adelante, saltos verticales, giros bruscos o levantamiento de pesas. Elegir el tipo adecuado previene lesiones y mejora el desempeño.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Principales Categorías</h2>
+                <div class="grid-cards">
+                    <article class="shoe-card">
+                        <div class="shoe-icon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M13 4v4l3 3-4 4-3-3-5 5"/>
+                                <circle cx="17" cy="4" r="2"/>
+                            </svg>
+                        </div>
+                        <h3>1. Running (Carrera en Asfalto)</h3>
+                        <p>Diseñados para movimientos lineales repetitivos hacia adelante, absorbiendo entre 2 y 3 veces el peso corporal en cada zancada.</p>
+                        <ul class="specs-list">
+                            <li><strong>Amortiguación:</strong> Alta en talón y antepié.</li>
+                            <li><strong>Drop habitual:</strong> 6 mm a 12 mm.</li>
+                        </ul>
+                    </article>
+
+                    <article class="shoe-card">
+                        <div class="shoe-icon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 20h12M8 16l4-12 4 12"/>
+                            </svg>
+                        </div>
+                        <h3>2. Training / Gimnasio y Fuerza</h3>
+                        <p>Pensados para sentadillas, peso muerto, saltos al cajón y ejercicios funcionales donde se necesita base firme y cero inestabilidad.</p>
+                        <ul class="specs-list">
+                            <li><strong>Amortiguación:</strong> Baja y firme (suela plana).</li>
+                            <li><strong>Drop habitual:</strong> 0 mm a 4 mm.</li>
+                        </ul>
+                    </article>
+
+                    <article class="shoe-card">
+                        <div class="shoe-icon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18"/>
+                            </svg>
+                        </div>
+                        <h3>3. Baloncesto y Cancha Cubierta</h3>
+                        <p>Ofrecen sujeción lateral reforzada para frenadas en seco, cambios de dirección rápidos y protección en aterrizajes tras saltos.</p>
+                        <ul class="specs-list">
+                            <li><strong>Suela:</strong> Patrón espiga de alto agarre en duela.</li>
+                            <li><strong>Corte:</strong> Medio (Mid) o Alto (High).</li>
+                        </ul>
+                    </article>
+
+                    <article class="shoe-card">
+                        <div class="shoe-icon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 18l6-9 4 5 4-7 4 11H3z"/>
+                            </svg>
+                        </div>
+                        <h3>4. Trail Running y Senderismo</h3>
+                        <p>Construidos para montaña, barro y rocas con tacos profundos multidireccionales, puntera reforzada y mallas resistentes a rasgaduras.</p>
+                        <ul class="specs-list">
+                            <li><strong>Tracción:</strong> Tacos de 4 mm a 6 mm.</li>
+                            <li><strong>Extra:</strong> Placa antirrocas en la suela.</li>
+                        </ul>
+                    </article>
+
+                    <article class="shoe-card">
+                        <div class="shoe-icon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="8"/>
+                                <polygon points="12 8 15 11 14 15 10 15 9 11"/>
+                            </svg>
+                        </div>
+                        <h3>5. Fútbol (Tacos y Futsal)</h3>
+                        <p>Perfil muy bajo y ajuste ceñido para maximizar el toque de balón. Varía según superficie: tacos FG/AG para césped o suela lisa goma para sala.</p>
+                        <ul class="specs-list">
+                            <li><strong>Peso:</strong> Ultraligero (180 g - 240 g).</li>
+                            <li><strong>Ajuste:</strong> Ceñido tipo calcetín.</li>
+                        </ul>
+                    </article>
+
+                    <article class="shoe-card">
+                        <div class="shoe-icon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="10" width="18" height="7" rx="3"/>
+                                <path d="M7 10V7h6l4 3"/>
+                            </svg>
+                        </div>
+                        <h3>6. Lifestyle / Deportivo Urbano</h3>
+                        <p>Modelos inspirados en siluetas clásicas de atletismo o tenis adaptados para caminar largas distancias diarias con estilo y comodidad.</p>
+                        <ul class="specs-list">
+                            <li><strong>Uso ideal:</strong> Caminata diaria y uso casual.</li>
+                            <li><strong>Materiales:</strong> Cuero, gamuza y malla clásica.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Tabla Comparativa Rápida</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th>Amortiguación</th>
+                                <th>Estabilidad Lateral</th>
+                                <th>Superficie Ideal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Running</strong></td>
+                                <td>Alta / Muy Alta</td>
+                                <td>Media</td>
+                                <td>Asfalto, cinta y pista</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gimnasio / Pesas</strong></td>
+                                <td>Baja (Firme)</td>
+                                <td>Muy Alta</td>
+                                <td>Piso de goma / tarima</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Baloncesto</strong></td>
+                                <td>Media - Alta</td>
+                                <td>Muy Alta</td>
+                                <td>Duela interior o cemento</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trail Running</strong></td>
+                                <td>Media - Alta</td>
+                                <td>Alta</td>
+                                <td>Tierra, piedra y senderos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> | Página 2 de 3 • SportStep.</p>
+        </div>
+    </footer>
+</body>
+</html>
