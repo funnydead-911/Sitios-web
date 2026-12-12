@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de IA y Modelos | NexusIA</title>
+    <style>
+        :root {
+            --bg-main: #090b12;
+            --bg-card: #121624;
+            --bg-elevated: #1a2035;
+            --accent-violet: #8b5cf6;
+            --accent-cyan: #22d3ee;
+            --accent-pink: #ec4899;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+            --border-violet: 1px solid rgba(139, 92, 246, 0.45);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%238b5cf6' stroke-opacity='0.09' stroke-width='1.8'%3E%3Ccircle cx='45' cy='50' r='6'/%3E%3Ccircle cx='45' cy='170' r='6'/%3E%3Ccircle cx='110' cy='110' r='8' stroke='%2322d3ee' stroke-opacity='0.14'/%3E%3Ccircle cx='175' cy='50' r='6'/%3E%3Ccircle cx='175' cy='170' r='6'/%3E%3Cline x1='51' y1='50' x2='102' y2='110'/%3E%3Cline x1='51' y1='170' x2='102' y2='110'/%3E%3Cline x1='118' y1='110' x2='169' y2='50'/%3E%3Cline x1='118' y1='110' x2='169' y2='170'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.15), transparent 40%),
+                linear-gradient(180deg, #090b12 0%, #06070c 100%);
+            background-size: 380px 380px, cover, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 18, 0.96);
+            border-bottom: var(--border-violet);
+            padding: 1rem 0;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            font-size: 1.05rem;
+        }
+
+        .subtitle-header {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .nav-link {
+            font-size: 0.82rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 6px;
+            background: rgba(18, 22, 36, 0.92);
+            border: var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #090b12;
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            padding: 3rem 0 2.25rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 0.85rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            max-width: 820px;
+            font-size: 0.98rem;
+        }
+
+        .section {
+            padding: 2.25rem 0;
+            border-bottom: var(--border-subtle);
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .visual-card {
+            background: rgba(18, 22, 36, 0.93);
+            border: var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .visual-box {
+            width: 74px;
+            height: 74px;
+            background: var(--bg-elevated);
+            border: var(--border-violet);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .visual-info h3 {
+            font-size: 1.02rem;
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+        }
+
+        .visual-info p {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: rgba(18, 22, 36, 0.93);
+            border: var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: var(--border-subtle);
+        }
+
+        th {
+            background: var(--bg-elevated);
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <a href="index.html" class="brand">NexusIA</a>
+                <span class="subtitle-header">Arquitecturas y Paradigmas</span>
+            </div>
+            <nav class="nav-strip" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link">1. Qué es e Historia</a>
+                <a href="tipos-modelos.html" class="nav-link active">2. Tipos y Modelos</a>
+                <a href="aplicaciones-etica.html" class="nav-link">3. Aplicaciones y Ética</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="container">
+                <span class="tag">Clasificación Tecnológica</span>
+                <h1>Tipos de Inteligencia Artificial y Modelos Modernos</h1>
+                <p class="lead">Desde algoritmos estadísticos clásicos que predicen precios hasta modelos generativos multimodales capaces de comprender texto, código, audio y video simultáneamente.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Familias Principales de IA (con Ejemplos Visuales)</h2>
+                <div class="examples-grid">
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 12h32v20H18l-10 8V12z"/>
+                                <line x1="15" y1="19" x2="33" y2="19"/>
+                                <line x1="15" y1="25" x2="26" y2="25"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Modelos de Lenguaje (LLM)</h3>
+                            <p>Entrenados con enormes colecciones de texto para redactar, resumir, traducir idiomas y generar código de programación.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="8" y="10" width="32" height="28" rx="4"/>
+                                <circle cx="18" cy="20" r="3"/>
+                                <path d="M8 33l10-9 7 6 6-5 9 8"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Visión Artificial y Difusión</h3>
+                            <p>Modelos que detectan objetos en cámaras médicas o vehículos autónomos, y modelos de difusión que crean ilustraciones desde texto.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="10" y1="38" x2="38" y2="38"/>
+                                <line x1="10" y1="10" x2="10" y2="38"/>
+                                <polyline points="14 32 22 24 28 27 36 14"/>
+                                <circle cx="22" cy="24" r="2"/>
+                                <circle cx="36" cy="14" r="2"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Machine Learning Clásico</h3>
+                            <p>Árboles de decisión y regresiones que analizan tablas numéricas para detectar fraudes bancarios o recomendar películas.</p>
+                        </div>
+                    </article>
+
+                    <article class="visual-card">
+                        <div class="visual-box" aria-hidden="true">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="14" y="14" width="20" height="16" rx="3"/>
+                                <circle cx="20" cy="22" r="2"/>
+                                <circle cx="28" cy="22" r="2"/>
+                                <line x1="24" y1="8" x2="24" y2="14"/>
+                                <line x1="16" y1="36" x2="32" y2="36"/>
+                            </svg>
+                        </div>
+                        <div class="visual-info">
+                            <h3>Aprendizaje por Refuerzo</h3>
+                            <p>Agentes que aprenden por ensayo y error recibiendo recompensas, usados en robótica, videojuegos y control industrial.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Comparativa según Alcance</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nivel de IA</th>
+                                <th>Descripción</th>
+                                <th>Estado Actual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>IA Estrecha (ANI)</strong></td>
+                                <td>Especializada en tareas concretas (traducir, jugar ajedrez, generar texto o reconocer rostros).</td>
+                                <td>Presente y usada hoy en día</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IA General (AGI)</strong></td>
+                                <td>Capacidad cognitiva flexible comparable a la inteligencia humana en cualquier disciplina.</td>
+                                <td>En investigación teórica y experimental</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Superinteligencia (ASI)</strong></td>
+                                <td>Intelecto hipotético que superaría ampliamente la capacidad humana en todos los campos.</td>
+                                <td>Concepto teórico a futuro</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="index.html">Volver al inicio</a> | Página 2 de 3 • NexusIA.</p>
+        </div>
+    </footer>
+</body>
+</html>
