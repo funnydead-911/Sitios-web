@@ -1,143 +1,618 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Historia, filosofía de diseño biomecánico y santuarios privados de Aurelius Athletic Club.">
-    <title>Filosofía &amp; Santuario | AURELIUS ATHLETIC CLUB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Historia de Maison Vespera, filosofía de diseño óptico y nuestro atelier artesanal donde nacen menos de 50 monturas al año.">
+  <title>La Casa | Maison Vespera — Alta Óptica de Lujo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-negro: #0A0A0A;
+      --color-negro-elevado: #121212;
+      --color-blanco: #FFFFFF;
+      --color-dorado: #D4AF37;
+      --color-plata: #C0C0C0;
+      --color-plata-claro: #E0E0E0;
+
+      --fuente-titulo: 'Cinzel', Georgia, serif;
+      --fuente-cuerpo: 'Montserrat', sans-serif;
+
+      --transicion-base: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ancho-maximo: 1240px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+    }
+
+    body {
+      font-family: var(--fuente-cuerpo);
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+      line-height: 1.7;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transicion-base);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: var(--ancho-maximo);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--fuente-titulo);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .etiqueta-seccion {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-dorado);
+      margin-bottom: 0.75rem;
+    }
+
+    .titulo-seccion {
+      font-size: 1.75rem;
+      color: var(--color-blanco);
+      margin-bottom: 1rem;
+    }
+
+    .titulo-seccion--oscuro {
+      color: var(--color-negro);
+    }
+
+    .linea-dorada {
+      width: 64px;
+      height: 2px;
+      background-color: var(--color-dorado);
+      margin: 1rem auto 2rem;
+    }
+
+    .linea-dorada--izquierda {
+      margin-left: 0;
+    }
+
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .cabecera__contenido {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 1.25rem;
+    }
+
+    .marca {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .marca__nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--color-blanco);
+      text-transform: uppercase;
+    }
+
+    .marca__nombre span {
+      color: var(--color-dorado);
+    }
+
+    .marca__lema {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-plata);
+    }
+
+    .navegacion__lista {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .navegacion__enlace {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-plata-claro);
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navegacion__enlace:hover,
+    .navegacion__enlace:focus-visible,
+    .navegacion__enlace--activo {
+      color: var(--color-dorado);
+      border-bottom-color: var(--color-dorado);
+      outline: none;
+    }
+
+    .banner-interno {
+      position: relative;
+      padding: 4.5rem 1.25rem;
+      text-align: center;
+      background-color: var(--color-negro);
+      border-bottom: 1px solid var(--color-dorado);
+      overflow: hidden;
+    }
+
+    .banner-interno__imagen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(80%) contrast(125%) brightness(26%) sepia(18%);
+      z-index: 1;
+    }
+
+    .banner-interno__contenido {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .banner-interno__titulo {
+      font-size: 1.9rem;
+      color: var(--color-blanco);
+      margin-bottom: 0.85rem;
+    }
+
+    .banner-interno__bajada {
+      font-size: 0.95rem;
+      color: var(--color-plata-claro);
+    }
+
+    .seccion {
+      padding: 4rem 0;
+    }
+
+    .seccion--oscura {
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+    }
+
+    .seccion--plata {
+      background-color: var(--color-plata-claro);
+      color: var(--color-negro);
+    }
+
+    .seccion__encabezado {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .seccion__descripcion {
+      color: var(--color-plata);
+      font-size: 0.95rem;
+    }
+
+    .seccion__descripcion--oscura {
+      color: #333333;
+    }
+
+    .bloque-historia {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .bloque-historia__marco {
+      border: 1px solid var(--color-dorado);
+      padding: 0.6rem;
+      background-color: var(--color-negro);
+    }
+
+    .bloque-historia__imagen {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      filter: grayscale(65%) contrast(115%) brightness(75%) sepia(16%);
+    }
+
+    .bloque-historia__texto p {
+      margin-bottom: 1.15rem;
+      font-size: 0.96rem;
+      color: var(--color-plata-claro);
+    }
+
+    .grid-filosofia {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .caja-filosofia {
+      padding: 2rem;
+      border: 1px solid var(--color-plata);
+      background-color: var(--color-blanco);
+      color: var(--color-negro);
+      border-left: 4px solid var(--color-dorado);
+    }
+
+    .caja-filosofia__titulo {
+      font-size: 1.15rem;
+      color: var(--color-negro);
+      margin-bottom: 0.75rem;
+    }
+
+    .caja-filosofia__texto {
+      font-size: 0.92rem;
+      color: #2A2A2A;
+    }
+
+    .bloque-atelier {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      background-color: var(--color-negro-elevado);
+      border: 1px solid var(--color-dorado);
+      padding: 2rem;
+    }
+
+    .metrica-exclusiva {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background-color: var(--color-negro);
+    }
+
+    .metrica-exclusiva__cifra {
+      font-family: var(--fuente-titulo);
+      font-size: 3rem;
+      color: var(--color-dorado);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .metrica-exclusiva__etiqueta {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-plata-claro);
+    }
+
+    .pie-pagina {
+      background-color: var(--color-negro);
+      border-top: 1px solid var(--color-dorado);
+      padding: 3.5rem 0 2rem;
+      color: var(--color-plata);
+    }
+
+    .pie-pagina__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+    }
+
+    .pie-pagina__marca {
+      font-family: var(--fuente-titulo);
+      font-size: 1.2rem;
+      color: var(--color-blanco);
+      letter-spacing: 0.16em;
+      margin-bottom: 0.75rem;
+    }
+
+    .pie-pagina__marca span {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__resumen {
+      font-size: 0.86rem;
+      color: var(--color-plata);
+      max-width: 340px;
+    }
+
+    .pie-pagina__subtitulo {
+      font-family: var(--fuente-titulo);
+      font-size: 0.92rem;
+      color: var(--color-dorado);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .pie-pagina__enlaces {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .pie-pagina__enlaces a:hover {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__inferior {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--color-plata);
+    }
+
+    @media (min-width: 768px) {
+      .cabecera__contenido {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1.1rem 2rem;
+      }
+
+      .marca {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .titulo-seccion {
+        font-size: 2.2rem;
+      }
+
+      .banner-interno__titulo {
+        font-size: 2.45rem;
+      }
+
+      .grid-filosofia {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bloque-atelier {
+        grid-template-columns: 2fr 1fr;
+        padding: 2.75rem;
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pie-pagina__inferior {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .contenedor {
+        padding: 0 2rem;
+      }
+
+      .seccion {
+        padding: 5.5rem 0;
+      }
+
+      .bloque-historia {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 3.5rem;
+      }
+
+      .bloque-historia__imagen {
+        height: 410px;
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__contenido">
+      <a href="index.html" class="marca" aria-label="Maison Vespera Inicio">
+        <span class="marca__nombre">Maison <span>Vespera</span></span>
+        <span class="marca__lema">Alta Óptica de Autor</span>
+      </a>
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+          <li><a href="about.html" class="navegacion__enlace navegacion__enlace--activo" aria-current="page">La Casa</a></li>
+          <li><a href="contact.html" class="navegacion__enlace">Boutiques</a></li>
+          <li><a href="terms.html" class="navegacion__enlace">Términos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="brand-logo" aria-label="Aurelius Athletic Club Inicio">
-                AURELIUS <span>CLUB</span>
-            </a>
-            <nav class="main-nav" aria-label="Navegación Principal">
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="about.html" class="active">Filosofía &amp; Santuario</a></li>
-                    <li><a href="contact.html">Concierge VIP</a></li>
-                    <li><a href="terms.html">Estatutos</a></li>
-                </ul>
-            </nav>
+  <main>
+    <section class="banner-interno" aria-labelledby="titulo-about">
+      <img
+        src="https://picsum.photos/seed/vespera-atelier-banner/1600/700"
+        alt="Mesa de trabajo artesanal para ensamblaje de monturas ópticas de lujo"
+        class="banner-interno__imagen"
+      >
+      <div class="banner-interno__contenido">
+        <span class="etiqueta-seccion">Legado Óptico</span>
+        <h1 id="titulo-about" class="banner-interno__titulo">Historia y Maestría Artesanal</h1>
+        <p class="banner-interno__bajada">
+          Nacimos con la convicción de elevar las gafas de uso diario a la categoría de alta relojería facial.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura" aria-labelledby="titulo-historia">
+      <div class="contenedor">
+        <div class="bloque-historia">
+          <div class="bloque-historia__marco">
+            <img
+              src="https://picsum.photos/seed/vespera-fundador-taller/900/700"
+              alt="Herramientas de precisión óptica y calibración sobre cuero oscuro"
+              class="bloque-historia__imagen"
+              loading="lazy"
+            >
+          </div>
+          <div class="bloque-historia__texto">
+            <span class="etiqueta-seccion">Origen de la Maison</span>
+            <h2 id="titulo-historia" class="titulo-seccion">Historia de Nuestra Casa</h2>
+            <div class="linea-dorada linea-dorada--izquierda" aria-hidden="true"></div>
+            <p>
+              Maison Vespera fue fundada en 1998 por el maestro óptico y orfebre suizo Henri Delacroix, decidido a desafiar la producción industrial en serie creando monturas con la exactitud mecánica de un cronógrafo de bolsillo.
+            </p>
+            <p>
+              Al unir la forja milenaria del titanio en Sabae con el tallado mineral de Ginebra, estableció un estándar inédito donde el peso desaparece sobre el rostro y cada ángulo refleja luz con sobriedad arquitectónica.
+            </p>
+            <p>
+              Cada pieza conserva grabada la firma del artesano responsable de su pulido final, convirtiendo cada lente en un legado personal heredable.
+            </p>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main>
-        <section class="page-banner">
-            <div class="container">
-                <span class="section-subtitle">Nuestro Legado</span>
-                <h1>La Escultura del Movimiento</h1>
-                <p>Fundado para elevar el entrenamiento con peso corporal a la categoría de alta relojería biomecánica.</p>
-            </div>
-        </section>
+    <section class="seccion seccion--plata" aria-labelledby="titulo-filosofia">
+      <div class="contenedor">
+        <header class="seccion__encabezado">
+          <span class="etiqueta-seccion">Principios de Diseño</span>
+          <h2 id="titulo-filosofia" class="titulo-seccion titulo-seccion--oscuro">Arquitectura y Pureza Visual</h2>
+          <div class="linea-dorada" aria-hidden="true"></div>
+          <p class="seccion__descripcion seccion__descripcion--oscura">
+            Buscamos el punto de reposo exacto entre escultura metálica y transparencia óptica sin distorsiones.
+          </p>
+        </header>
 
-        <section class="section-padding">
-            <div class="container split-section">
-                <div class="split-image">
-                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=80" alt="Atleta realizando ejercicios de calistenia y equilibrio con precisión">
-                </div>
-                <div class="split-content">
-                    <span class="section-subtitle">Historia de la Marca</span>
-                    <h2 class="section-title">De la Gimnasia Olímpica a la Arquitectura Humana</h2>
-                    <p>
-                        Aurelius Athletic Club nació de la visión de Julian Vance-Kerr, ex ingeniero aeroespacial y medallista en gimnasia artística, quien detectó una carencia absoluta en el mundo del bienestar de alto nivel: los gimnasios tradicionales priorizaban máquinas convencionales sobre la verdadera maestría del propio cuerpo.
-                    </p>
-                    <p>
-                        Con el objetivo de desafiar los límites de la fuerza relativa, la movilidad y la longevidad, estableció el primer santuario privado en Ginebra. Allí sustituyó el ruido y la masificación por espacios silenciosos de mármol negro, acero cepillado y barras calibradas al milímetro.
-                    </p>
-                </div>
-            </div>
-        </section>
+        <div class="grid-filosofia">
+          <article class="caja-filosofia">
+            <h3 class="caja-filosofia__titulo">Proporción y Equilibrio</h3>
+            <p class="caja-filosofia__texto">
+              Distribuimos la masa entre el puente frontal y los terminales traseros para eliminar puntos de presión tras jornadas enteras de uso continuo.
+            </p>
+          </article>
 
-        <section class="light-contrast-band section-padding">
-            <div class="container split-section">
-                <div class="split-content">
-                    <span class="section-subtitle">Filosofía de Diseño</span>
-                    <h2 class="section-title">El Equilibrio Entre Arte Clásico y Ciencia</h2>
-                    <p>
-                        Inspirados en las proporciones áureas de la estatuaria grecorromana y respaldados por la fisiología moderna, concebimos cada rutina como una obra de ingeniería personalizada. No buscamos el agotamiento ciego, sino la tensión controlada, la fase excéntrica impecable y la armonía estructural.
-                    </p>
-                    <p>
-                        Cada estructura de entrenamiento es fabricada artesanalmente por maestros metalúrgicos suizos utilizando titanio grado 5 y acabados en oro de 24 quilates en los puntos de anclaje, garantizando una estabilidad absoluta sin vibraciones.
-                    </p>
-                </div>
-                <div class="split-image">
-                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=80" alt="Detalle de entrenamiento de fuerza e hipertrofia en ambiente minimalista oscuro">
-                </div>
-            </div>
-        </section>
-
-        <section class="section-padding">
-            <div class="container">
-                <div class="section-header-center">
-                    <span class="section-subtitle">Exclusividad Garantizada</span>
-                    <h2 class="section-title">Santuarios Privados &amp; Producción Limitada</h2>
-                    <p>
-                        Nuestro taller en Zúrich ensambla a mano menos de 30 estaciones de calistenia al año, y nuestros clubes mantienen un límite estricto de socios activos para asegurar que ningún miembro coincida jamás en sala sin previa autorización.
-                    </p>
-                </div>
-
-                <div class="sanctuary-stats">
-                    <div class="stat-box">
-                        <span class="stat-value">50</span>
-                        <span class="stat-label">Miembros Activos por Sede</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-value">1 : 1</span>
-                        <span class="stat-label">Ratio Entrenador &amp; Biomecánico</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-value">&lt; 30</span>
-                        <span class="stat-label">Estructuras Forjadas al Año</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="brand-logo">AURELIUS <span>CLUB</span></a>
-                    <p>
-                        La cúspide mundial de la calistenia, el control neuromuscular y la longevidad física. Privacidad absoluta y excelencia sin concesiones.
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="footer-heading">Navegación</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Inicio</a></li>
-                        <li><a href="about.html">Filosofía &amp; Santuario</a></li>
-                        <li><a href="contact.html">Concierge VIP</a></li>
-                        <li><a href="terms.html">Estatutos y Confidencialidad</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="footer-heading">Sedes &amp; Contacto</h4>
-                    <ul class="footer-links">
-                        <li>Mónaco &bull; Ginebra &bull; Dubái</li>
-                        <li>concierge@aureliusclub.mc</li>
-                        <li>Instagram: @AureliusAthletic</li>
-                        <li>Atención Exclusiva con Cita Previa</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 AURELIUS ATHLETIC CLUB. Todos los derechos reservados.</p>
-                <p><a href="terms.html">Política de Privacidad &amp; NDA</a></p>
-            </div>
+          <article class="caja-filosofia">
+            <h3 class="caja-filosofia__titulo">Materiales Nobles Inalterables</h3>
+            <p class="caja-filosofia__texto">
+              Trabajamos exclusivamente metales hipoalergénicos, oro sólido y cuerno natural seleccionado, rechazando plásticos inyectados o recubrimientos efímeros.
+            </p>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
 
+    <section class="seccion seccion--oscura" aria-labelledby="titulo-atelier">
+      <div class="contenedor">
+        <div class="bloque-atelier">
+          <div>
+            <span class="etiqueta-seccion">Manufactura Boutique</span>
+            <h2 id="titulo-atelier" class="titulo-seccion">El Atelier de Alta Precisión</h2>
+            <div class="linea-dorada linea-dorada--izquierda" aria-hidden="true"></div>
+            <p class="seccion__descripcion">
+              En nuestra manufactura privada ensamblamos y calibramos a mano menos de cincuenta monturas exclusivas por colección anual. Cada par exige seis semanas de fresado lento, soldadura láser en atmósfera controlada y pulido manual sobre madera de boj.
+            </p>
+          </div>
+          <div class="metrica-exclusiva">
+            <span class="metrica-exclusiva__cifra">&lt; 50</span>
+            <span class="metrica-exclusiva__etiqueta">Monturas Ensambladas al Año</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-pagina__grid">
+        <div>
+          <p class="pie-pagina__marca">Maison <span>Vespera</span></p>
+          <p class="pie-pagina__resumen">
+            Casa independiente de alta óptica consagrada a la creación de monturas irrepetibles y lentes minerales de precisión milimétrica.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Navegación</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">La Casa</a></li>
+            <li><a href="contact.html">Boutiques VIP</a></li>
+            <li><a href="terms.html">Términos y Condiciones</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Marco Legal</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="terms.html#reserva">Política de Reserva</a></li>
+            <li><a href="terms.html#confidencialidad">Confidencialidad Bespoke</a></li>
+            <li><a href="terms.html#garantia">Garantía Vitalicia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Canales Privados</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="contact.html" aria-label="Salón Privado en Mónaco">Salón Mónaco</a></li>
+            <li><a href="contact.html" aria-label="Salón Privado en Dubái">Salón Dubái</a></li>
+            <li><a href="contact.html" aria-label="Salón Privado en Ginebra">Salón Ginebra</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-pagina__inferior">
+        <p>&copy; 2026 Maison Vespera. Todos los derechos reservados.</p>
+        <p>Titanio · Oro 18K · Cristal Mineral</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

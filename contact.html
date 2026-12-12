@@ -1,165 +1,733 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contacto VIP, sedes privadas en Mónaco, Ginebra y Dubái, y solicitud de membresía en Aurelius Athletic Club.">
-    <title>Concierge VIP | AURELIUS ATHLETIC CLUB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boutiques VIP de Maison Vespera en Mónaco, Dubái y Ginebra, formulario de concierge óptico y líneas privadas de atención.">
+  <title>Boutiques | Maison Vespera — Alta Óptica de Lujo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-negro: #0A0A0A;
+      --color-negro-elevado: #121212;
+      --color-blanco: #FFFFFF;
+      --color-dorado: #D4AF37;
+      --color-plata: #C0C0C0;
+      --color-plata-claro: #E0E0E0;
+
+      --fuente-titulo: 'Cinzel', Georgia, serif;
+      --fuente-cuerpo: 'Montserrat', sans-serif;
+
+      --transicion-base: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ancho-maximo: 1240px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+    }
+
+    body {
+      font-family: var(--fuente-cuerpo);
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+      line-height: 1.7;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transicion-base);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: var(--ancho-maximo);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--fuente-titulo);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .etiqueta-seccion {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-dorado);
+      margin-bottom: 0.75rem;
+    }
+
+    .titulo-seccion {
+      font-size: 1.75rem;
+      color: var(--color-blanco);
+      margin-bottom: 1rem;
+    }
+
+    .linea-dorada {
+      width: 64px;
+      height: 2px;
+      background-color: var(--color-dorado);
+      margin: 1rem auto 2rem;
+    }
+
+    .linea-dorada--izquierda {
+      margin-left: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.95rem 2.1rem;
+      font-family: var(--fuente-cuerpo);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid var(--color-dorado);
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transicion-base);
+    }
+
+    .btn--dorado {
+      background-color: var(--color-dorado);
+      color: var(--color-negro);
+    }
+
+    .btn--dorado:hover,
+    .btn--dorado:focus-visible {
+      background-color: transparent;
+      color: var(--color-dorado);
+      outline: none;
+    }
+
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .cabecera__contenido {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 1.25rem;
+    }
+
+    .marca {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .marca__nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--color-blanco);
+      text-transform: uppercase;
+    }
+
+    .marca__nombre span {
+      color: var(--color-dorado);
+    }
+
+    .marca__lema {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-plata);
+    }
+
+    .navegacion__lista {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .navegacion__enlace {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-plata-claro);
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navegacion__enlace:hover,
+    .navegacion__enlace:focus-visible,
+    .navegacion__enlace--activo {
+      color: var(--color-dorado);
+      border-bottom-color: var(--color-dorado);
+      outline: none;
+    }
+
+    .banner-interno {
+      position: relative;
+      padding: 4.5rem 1.25rem;
+      text-align: center;
+      background-color: var(--color-negro);
+      border-bottom: 1px solid var(--color-dorado);
+      overflow: hidden;
+    }
+
+    .banner-interno__imagen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(80%) contrast(125%) brightness(26%) sepia(18%);
+      z-index: 1;
+    }
+
+    .banner-interno__contenido {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .banner-interno__titulo {
+      font-size: 1.9rem;
+      color: var(--color-blanco);
+      margin-bottom: 0.85rem;
+    }
+
+    .banner-interno__bajada {
+      font-size: 0.95rem;
+      color: var(--color-plata-claro);
+    }
+
+    .seccion {
+      padding: 4rem 0;
+    }
+
+    .seccion--oscura {
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+    }
+
+    .seccion__encabezado {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .grid-sedes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .tarjeta-sede {
+      background-color: var(--color-negro-elevado);
+      border: 1px solid rgba(192, 192, 192, 0.25);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .tarjeta-sede__ciudad {
+      font-size: 1.25rem;
+      color: var(--color-dorado);
+      margin-bottom: 0.65rem;
+    }
+
+    .tarjeta-sede__direccion {
+      font-size: 0.9rem;
+      color: var(--color-plata-claro);
+      font-style: normal;
+      margin-bottom: 0.85rem;
+    }
+
+    .tarjeta-sede__horario {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-plata);
+    }
+
+    .grid-contacto {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .formulario-concierge {
+      background-color: var(--color-blanco);
+      color: var(--color-negro);
+      padding: 2rem 1.5rem;
+      border-top: 4px solid var(--color-dorado);
+    }
+
+    .formulario-concierge__titulo {
+      font-size: 1.4rem;
+      color: var(--color-negro);
+      margin-bottom: 0.5rem;
+    }
+
+    .formulario-concierge__subtitulo {
+      font-size: 0.88rem;
+      color: #444444;
+      margin-bottom: 1.75rem;
+    }
+
+    .campo-grupo {
+      margin-bottom: 1.35rem;
+    }
+
+    .campo-grupo__etiqueta {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-negro);
+      margin-bottom: 0.45rem;
+    }
+
+    .campo-grupo__control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-family: var(--fuente-cuerpo);
+      font-size: 0.92rem;
+      color: var(--color-negro);
+      background-color: #F9F9F9;
+      border: 1px solid var(--color-plata);
+      transition: var(--transicion-base);
+    }
+
+    .campo-grupo__control:focus {
+      outline: none;
+      border-color: var(--color-dorado);
+      background-color: var(--color-blanco);
+    }
+
+    .campo-grupo__textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .panel-atencion {
+      background-color: var(--color-negro-elevado);
+      border: 1px solid var(--color-dorado);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .canal-prioritario {
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+    }
+
+    .canal-prioritario:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .canal-prioritario__titulo {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-dorado);
+      margin-bottom: 0.4rem;
+    }
+
+    .canal-prioritario__dato {
+      font-family: var(--fuente-titulo);
+      font-size: 1.1rem;
+      color: var(--color-blanco);
+      margin-bottom: 0.25rem;
+    }
+
+    .canal-prioritario__detalle {
+      font-size: 0.84rem;
+      color: var(--color-plata);
+    }
+
+    .pie-pagina {
+      background-color: var(--color-negro);
+      border-top: 1px solid var(--color-dorado);
+      padding: 3.5rem 0 2rem;
+      color: var(--color-plata);
+    }
+
+    .pie-pagina__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+    }
+
+    .pie-pagina__marca {
+      font-family: var(--fuente-titulo);
+      font-size: 1.2rem;
+      color: var(--color-blanco);
+      letter-spacing: 0.16em;
+      margin-bottom: 0.75rem;
+    }
+
+    .pie-pagina__marca span {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__resumen {
+      font-size: 0.86rem;
+      color: var(--color-plata);
+      max-width: 340px;
+    }
+
+    .pie-pagina__subtitulo {
+      font-family: var(--fuente-titulo);
+      font-size: 0.92rem;
+      color: var(--color-dorado);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .pie-pagina__enlaces {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .pie-pagina__enlaces a:hover {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__inferior {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--color-plata);
+    }
+
+    @media (max-width: 480px) {
+      .btn {
+        width: 100%;
+        padding: 0.9rem 1.25rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .cabecera__contenido {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1.1rem 2rem;
+      }
+
+      .marca {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .titulo-seccion {
+        font-size: 2.2rem;
+      }
+
+      .banner-interno__titulo {
+        font-size: 2.45rem;
+      }
+
+      .grid-sedes {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pie-pagina__inferior {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .contenedor {
+        padding: 0 2rem;
+      }
+
+      .seccion {
+        padding: 5.5rem 0;
+      }
+
+      .grid-contacto {
+        grid-template-columns: 1.35fr 1fr;
+        gap: 3rem;
+      }
+
+      .formulario-concierge {
+        padding: 2.75rem;
+      }
+
+      .panel-atencion {
+        padding: 2.75rem;
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__contenido">
+      <a href="index.html" class="marca" aria-label="Maison Vespera Inicio">
+        <span class="marca__nombre">Maison <span>Vespera</span></span>
+        <span class="marca__lema">Alta Óptica de Autor</span>
+      </a>
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+          <li><a href="about.html" class="navegacion__enlace">La Casa</a></li>
+          <li><a href="contact.html" class="navegacion__enlace navegacion__enlace--activo" aria-current="page">Boutiques</a></li>
+          <li><a href="terms.html" class="navegacion__enlace">Términos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="brand-logo" aria-label="Aurelius Athletic Club Inicio">
-                AURELIUS <span>CLUB</span>
-            </a>
-            <nav class="main-nav" aria-label="Navegación Principal">
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="about.html">Filosofía &amp; Santuario</a></li>
-                    <li><a href="contact.html" class="active">Concierge VIP</a></li>
-                    <li><a href="terms.html">Estatutos</a></li>
-                </ul>
-            </nav>
+  <main>
+    <section class="banner-interno" aria-labelledby="titulo-contacto">
+      <img
+        src="https://picsum.photos/seed/vespera-boutique-vip/1600/700"
+        alt="Salón privado de exhibición óptica para citas exclusivas"
+        class="banner-interno__imagen"
+      >
+      <div class="banner-interno__contenido">
+        <span class="etiqueta-seccion">Salones Privados</span>
+        <h1 id="titulo-contacto" class="banner-interno__titulo">Boutiques VIP y Concierge Óptico</h1>
+        <p class="banner-interno__bajada">
+          Recibimos únicamente bajo cita privada para toma de medidas faciales, selección de cristales minerales y encargos a medida.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--oscura" aria-labelledby="titulo-sedes">
+      <div class="contenedor">
+        <header class="seccion__encabezado">
+          <span class="etiqueta-seccion">Presencia Internacional</span>
+          <h2 id="titulo-sedes" class="titulo-seccion">Sedes Exclusivas</h2>
+          <div class="linea-dorada" aria-hidden="true"></div>
+        </header>
+
+        <div class="grid-sedes">
+          <article class="tarjeta-sede">
+            <h3 class="tarjeta-sede__ciudad">Mónaco</h3>
+            <address class="tarjeta-sede__direccion">
+              Place du Casino 14, Suite Privée<br>
+              98000 Montecarlo, Mónaco
+            </address>
+            <p class="tarjeta-sede__horario">Cita Privada · Lunes a Sábado</p>
+          </article>
+
+          <article class="tarjeta-sede">
+            <h3 class="tarjeta-sede__ciudad">Dubái</h3>
+            <address class="tarjeta-sede__direccion">
+              Gate Village 08, DIFC Penthouse<br>
+              Dubái, Emiratos Árabes Unidos
+            </address>
+            <p class="tarjeta-sede__horario">10:00 – 21:00 GST</p>
+          </article>
+
+          <article class="tarjeta-sede">
+            <h3 class="tarjeta-sede__ciudad">Ginebra</h3>
+            <address class="tarjeta-sede__direccion">
+              Rue du Rhône 28, Salón Leman<br>
+              1204 Ginebra, Suiza
+            </address>
+            <p class="tarjeta-sede__horario">09:30 – 18:30 CET</p>
+          </article>
         </div>
-    </header>
 
-    <main>
-        <section class="page-banner">
-            <div class="container">
-                <span class="section-subtitle">Admisiones &amp; Sedes Privadas</span>
-                <h1>Oficina de Concierge VIP</h1>
-                <p>Coordine una evaluación biomecánica privada o solicite el catálogo de instalación residencial.</p>
-            </div>
-        </section>
+        <div class="grid-contacto">
+          <section class="formulario-concierge" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario" class="formulario-concierge__titulo">Solicitud de Concierge Privado</h2>
+            <p class="formulario-concierge__subtitulo">
+              Coordine una presentación privada de nuestras monturas en boutique o en su residencia.
+            </p>
 
-        <section class="section-padding">
-            <div class="container">
-                <div class="locations-grid">
-                    <article class="location-card">
-                        <h3>Santuario Mónaco</h3>
-                        <p>Avenue de Monte-Carlo 14, Penthouse Nivel 8</p>
-                        <p>98000 Principado de Mónaco</p>
-                        <p class="gold-accent">Acceso por ascensor biométrico privado</p>
-                    </article>
+            <form action="#" method="get">
+              <div class="campo-grupo">
+                <label for="nombre" class="campo-grupo__etiqueta">Nombre Completo</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  class="campo-grupo__control"
+                  placeholder="Ej. Sebastián Montalvo"
+                  required
+                >
+              </div>
 
-                    <article class="location-card">
-                        <h3>Santuario Ginebra</h3>
-                        <p>Rue du Rhône 42, Ala Norte</p>
-                        <p>1204 Genève, Suiza</p>
-                        <p class="gold-accent">Centro de Ingeniería &amp; Evaluación</p>
-                    </article>
+              <div class="campo-grupo">
+                <label for="empresa" class="campo-grupo__etiqueta">Empresa o Family Office</label>
+                <input
+                  type="text"
+                  id="empresa"
+                  name="empresa"
+                  class="campo-grupo__control"
+                  placeholder="Ej. Montalvo Capital"
+                >
+              </div>
 
-                    <article class="location-card">
-                        <h3>Santuario Dubái</h3>
-                        <p>DIFC Gate Village, Edificio 09, Nivel 12</p>
-                        <p>Dubái, Emiratos Árabes Unidos</p>
-                        <p class="gold-accent">Helipuerto y Valet Subterráneo Blindado</p>
-                    </article>
-                </div>
+              <div class="campo-grupo">
+                <label for="presupuesto" class="campo-grupo__etiqueta">Presupuesto Estimado</label>
+                <select id="presupuesto" name="presupuesto" class="campo-grupo__control" required>
+                  <option value="" disabled selected>Seleccione una categoría</option>
+                  <option value="optica">$12.000 – $18.000 USD</option>
+                  <option value="edicion">$18.000 – $28.000 USD</option>
+                  <option value="bespoke">$28.000 – $50.000 USD (A Medida)</option>
+                  <option value="coleccionista">Más de $50.000 USD (Pieza Única en Oro)</option>
+                </select>
+              </div>
 
-                <div class="concierge-wrapper">
-                    <div class="concierge-info">
-                        <span class="section-subtitle">Línea Directa</span>
-                        <h2>Atención Prioritaria 24/7</h2>
-                        <p>
-                            Todas las comunicaciones son gestionadas bajo estrictos protocolos de confidencialidad por nuestro comité de admisiones.
-                        </p>
+              <div class="campo-grupo">
+                <label for="mensaje" class="campo-grupo__etiqueta">Mensaje y Preferencias</label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  class="campo-grupo__control campo-grupo__textarea"
+                  placeholder="Indique modelo de interés, graduación óptica requerida o ciudad preferida..."
+                  required
+                ></textarea>
+              </div>
 
-                        <ul class="vip-lines">
-                            <li>
-                                <strong>Línea Privada Europa (Ginebra / Mónaco)</strong>
-                                +41 22 819 04 90
-                            </li>
-                            <li>
-                                <strong>Línea Privada Medio Oriente (Dubái)</strong>
-                                +971 4 509 8820
-                            </li>
-                            <li>
-                                <strong>Correo de Admisiones &amp; Family Offices</strong>
-                                admissions@aureliusclub.mc
-                            </li>
-                            <li>
-                                <strong>División Bespoke Home Sanctuaries</strong>
-                                atelier@aureliusclub.mc
-                            </li>
-                        </ul>
-                    </div>
+              <button type="submit" class="btn btn--dorado">Solicitar Audiencia Privada</button>
+            </form>
+          </section>
 
-                    <form class="concierge-form" action="#" method="post" aria-label="Formulario de solicitud VIP">
-                        <div class="form-group">
-                            <label for="full-name">Nombre Completo o Representante</label>
-                            <input type="text" id="full-name" name="full-name" placeholder="Ej. Alejandro de la Vega" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="organization">Family Office / Firma / Residencia</label>
-                            <input type="text" id="organization" name="organization" placeholder="Ej. Sterling Capital Holdings">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="investment-tier">Programa de Interés &amp; Presupuesto Estimado</label>
-                            <select id="investment-tier" name="investment-tier" required>
-                                <option value="">Seleccione una opción</option>
-                                <option value="sovereign">Sovereign Calisthenics ($45,000 / año)</option>
-                                <option value="alpine">The Alpine Retreats ($32,000 / inmersión)</option>
-                                <option value="sanctuary">Aurelius Private Sanctuary ($180,000+)</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Objetivos Físicos y Requerimientos de Privacidad</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Indique su sede de preferencia, historial atlético y horarios ideales para contacto confidencial..." required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn-gold">Solicitar Audiencia Privada</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="brand-logo">AURELIUS <span>CLUB</span></a>
-                    <p>
-                        La cúspide mundial de la calistenia, el control neuromuscular y la longevidad física. Privacidad absoluta y excelencia sin concesiones.
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="footer-heading">Navegación</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Inicio</a></li>
-                        <li><a href="about.html">Filosofía &amp; Santuario</a></li>
-                        <li><a href="contact.html">Concierge VIP</a></li>
-                        <li><a href="terms.html">Estatutos y Confidencialidad</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="footer-heading">Sedes &amp; Contacto</h4>
-                    <ul class="footer-links">
-                        <li>Mónaco &bull; Ginebra &bull; Dubái</li>
-                        <li>concierge@aureliusclub.mc</li>
-                        <li>Instagram: @AureliusAthletic</li>
-                        <li>Atención Exclusiva con Cita Previa</li>
-                    </ul>
-                </div>
+          <aside class="panel-atencion" aria-labelledby="titulo-atencion">
+            <div>
+              <span class="etiqueta-seccion">Atención Prioritaria</span>
+              <h2 id="titulo-atencion" class="titulo-seccion">Líneas Directas VIP</h2>
+              <div class="linea-dorada linea-dorada--izquierda" aria-hidden="true"></div>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 AURELIUS ATHLETIC CLUB. Todos los derechos reservados.</p>
-                <p><a href="terms.html">Política de Privacidad &amp; NDA</a></p>
+            <div class="canal-prioritario">
+              <h3 class="canal-prioritario__titulo">Concierge Europa · Mónaco &amp; Ginebra</h3>
+              <p class="canal-prioritario__dato">+41 22 555 0148</p>
+              <p class="canal-prioritario__detalle">Asistencia personal en francés, inglés y español.</p>
             </div>
+
+            <div class="canal-prioritario">
+              <h3 class="canal-prioritario__titulo">Concierge Medio Oriente · Dubái</h3>
+              <p class="canal-prioritario__dato">+971 4 555 0932</p>
+              <p class="canal-prioritario__detalle">Traslados privados y presentaciones en suite.</p>
+            </div>
+
+            <div class="canal-prioritario">
+              <h3 class="canal-prioritario__titulo">Departamento Bespoke</h3>
+              <p class="canal-prioritario__dato">concierge@maisonvespera.com</p>
+              <p class="canal-prioritario__detalle">Encargos de oro macizo y calibración oftalmológica.</p>
+            </div>
+
+            <div class="canal-prioritario">
+              <h3 class="canal-prioritario__titulo">Custodia y Mantenimiento</h3>
+              <p class="canal-prioritario__dato">atelier@maisonvespera.com</p>
+              <p class="canal-prioritario__detalle">Revisión anual gratuita de bisagras y cristales.</p>
+            </div>
+          </aside>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-pagina__grid">
+        <div>
+          <p class="pie-pagina__marca">Maison <span>Vespera</span></p>
+          <p class="pie-pagina__resumen">
+            Casa independiente de alta óptica consagrada a la creación de monturas irrepetibles y lentes minerales de precisión milimétrica.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Navegación</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">La Casa</a></li>
+            <li><a href="contact.html">Boutiques VIP</a></li>
+            <li><a href="terms.html">Términos y Condiciones</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Marco Legal</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="terms.html#reserva">Política de Reserva</a></li>
+            <li><a href="terms.html#confidencialidad">Confidencialidad Bespoke</a></li>
+            <li><a href="terms.html#garantia">Garantía Vitalicia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Canales Privados</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="contact.html" aria-label="Salón Privado en Mónaco">Salón Mónaco</a></li>
+            <li><a href="contact.html" aria-label="Salón Privado en Dubái">Salón Dubái</a></li>
+            <li><a href="contact.html" aria-label="Salón Privado en Ginebra">Salón Ginebra</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-pagina__inferior">
+        <p>&copy; 2026 Maison Vespera. Todos los derechos reservados.</p>
+        <p>Titanio · Oro 18K · Cristal Mineral</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

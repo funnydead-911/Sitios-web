@@ -1,118 +1,521 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Estatutos de membresía, cláusulas de reserva, acuerdos de confidencialidad y garantía estructural de Aurelius Athletic Club.">
-    <title>Estatutos &amp; Términos | AURELIUS ATHLETIC CLUB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Términos y condiciones de Maison Vespera: políticas de reserva de monturas exclusivas, depósitos, confidencialidad y garantía vitalicia.">
+  <title>Términos | Maison Vespera — Alta Óptica de Lujo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-negro: #0A0A0A;
+      --color-blanco: #FFFFFF;
+      --color-dorado: #D4AF37;
+      --color-plata: #C0C0C0;
+      --color-plata-claro: #E0E0E0;
+
+      --fuente-titulo: 'Cinzel', Georgia, serif;
+      --fuente-cuerpo: 'Montserrat', sans-serif;
+
+      --transicion-base: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ancho-maximo: 1240px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+    }
+
+    body {
+      font-family: var(--fuente-cuerpo);
+      background-color: var(--color-negro);
+      color: var(--color-blanco);
+      line-height: 1.7;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transicion-base);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: var(--ancho-maximo);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--fuente-titulo);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .etiqueta-seccion {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-dorado);
+      margin-bottom: 0.75rem;
+    }
+
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .cabecera__contenido {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 1.25rem;
+    }
+
+    .marca {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .marca__nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--color-blanco);
+      text-transform: uppercase;
+    }
+
+    .marca__nombre span {
+      color: var(--color-dorado);
+    }
+
+    .marca__lema {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-plata);
+    }
+
+    .navegacion__lista {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .navegacion__enlace {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-plata-claro);
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navegacion__enlace:hover,
+    .navegacion__enlace:focus-visible,
+    .navegacion__enlace--activo {
+      color: var(--color-dorado);
+      border-bottom-color: var(--color-dorado);
+      outline: none;
+    }
+
+    .banner-interno {
+      position: relative;
+      padding: 4.5rem 1.25rem;
+      text-align: center;
+      background-color: var(--color-negro);
+      border-bottom: 1px solid var(--color-dorado);
+      overflow: hidden;
+    }
+
+    .banner-interno__imagen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(80%) contrast(125%) brightness(26%) sepia(18%);
+      z-index: 1;
+    }
+
+    .banner-interno__contenido {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .banner-interno__titulo {
+      font-size: 1.9rem;
+      color: var(--color-blanco);
+      margin-bottom: 0.85rem;
+    }
+
+    .banner-interno__bajada {
+      font-size: 0.95rem;
+      color: var(--color-plata-claro);
+    }
+
+    .seccion {
+      padding: 4rem 0;
+    }
+
+    .seccion--plata {
+      background-color: var(--color-plata-claro);
+      color: var(--color-negro);
+    }
+
+    .documento-legal {
+      background-color: var(--color-blanco);
+      color: var(--color-negro);
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid var(--color-plata);
+      border-top: 5px solid var(--color-dorado);
+    }
+
+    .documento-legal__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--color-plata-claro);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555555;
+    }
+
+    .clausula {
+      margin-bottom: 2.25rem;
+    }
+
+    .clausula:last-child {
+      margin-bottom: 0;
+    }
+
+    .clausula__titulo {
+      font-size: 1.2rem;
+      color: var(--color-negro);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .clausula__texto {
+      font-size: 0.94rem;
+      color: #1F1F1F;
+      text-align: justify;
+      margin-bottom: 0.85rem;
+    }
+
+    .clausula__lista {
+      padding-left: 1.25rem;
+      list-style: disc;
+      color: #1F1F1F;
+      font-size: 0.92rem;
+      text-align: justify;
+    }
+
+    .clausula__lista li {
+      margin-bottom: 0.5rem;
+    }
+
+    .pie-pagina {
+      background-color: var(--color-negro);
+      border-top: 1px solid var(--color-dorado);
+      padding: 3.5rem 0 2rem;
+      color: var(--color-plata);
+    }
+
+    .pie-pagina__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+    }
+
+    .pie-pagina__marca {
+      font-family: var(--fuente-titulo);
+      font-size: 1.2rem;
+      color: var(--color-blanco);
+      letter-spacing: 0.16em;
+      margin-bottom: 0.75rem;
+    }
+
+    .pie-pagina__marca span {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__resumen {
+      font-size: 0.86rem;
+      color: var(--color-plata);
+      max-width: 340px;
+    }
+
+    .pie-pagina__subtitulo {
+      font-family: var(--fuente-titulo);
+      font-size: 0.92rem;
+      color: var(--color-dorado);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .pie-pagina__enlaces {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .pie-pagina__enlaces a:hover {
+      color: var(--color-dorado);
+    }
+
+    .pie-pagina__inferior {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--color-plata);
+    }
+
+    @media (max-width: 480px) {
+      .documento-legal {
+        padding: 1.75rem 1.15rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .cabecera__contenido {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1.1rem 2rem;
+      }
+
+      .marca {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .banner-interno__titulo {
+        font-size: 2.45rem;
+      }
+
+      .documento-legal {
+        padding: 3.5rem 3.5rem;
+      }
+
+      .documento-legal__meta {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pie-pagina__inferior {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .contenedor {
+        padding: 0 2rem;
+      }
+
+      .seccion {
+        padding: 5.5rem 0;
+      }
+
+      .documento-legal {
+        padding: 4.5rem 5rem;
+      }
+
+      .pie-pagina__grid {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__contenido">
+      <a href="index.html" class="marca" aria-label="Maison Vespera Inicio">
+        <span class="marca__nombre">Maison <span>Vespera</span></span>
+        <span class="marca__lema">Alta Óptica de Autor</span>
+      </a>
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+          <li><a href="about.html" class="navegacion__enlace">La Casa</a></li>
+          <li><a href="contact.html" class="navegacion__enlace">Boutiques</a></li>
+          <li><a href="terms.html" class="navegacion__enlace navegacion__enlace--activo" aria-current="page">Términos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="brand-logo" aria-label="Aurelius Athletic Club Inicio">
-                AURELIUS <span>CLUB</span>
-            </a>
-            <nav class="main-nav" aria-label="Navegación Principal">
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="about.html">Filosofía &amp; Santuario</a></li>
-                    <li><a href="contact.html">Concierge VIP</a></li>
-                    <li><a href="terms.html" class="active">Estatutos</a></li>
-                </ul>
-            </nav>
+  <main>
+    <section class="banner-interno" aria-labelledby="titulo-terms">
+      <img
+        src="https://picsum.photos/seed/vespera-documentos-legales/1600/700"
+        alt="Certificado de autenticidad y contrato oficial de Maison Vespera"
+        class="banner-interno__imagen"
+      >
+      <div class="banner-interno__contenido">
+        <span class="etiqueta-seccion">Marco Jurídico</span>
+        <h1 id="titulo-terms" class="banner-interno__titulo">Términos, Reservas y Garantía Vitalicia</h1>
+        <p class="banner-interno__bajada">
+          Condiciones formales que rigen la adquisición de monturas numeradas, encargos a medida y custodia de piezas únicas.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--plata" aria-label="Documento formal de términos y condiciones">
+      <div class="contenedor">
+        <article class="documento-legal">
+          <div class="documento-legal__meta">
+            <span>Documento Ref. MV-2026-LEG</span>
+            <span>Última Revisión: Diciembre de 2026</span>
+          </div>
+
+          <section id="reserva" class="clausula">
+            <h2 class="clausula__titulo">1. Política de Reserva de Monturas Exclusivas</h2>
+            <p class="clausula__texto">
+              Debido a la producción estrictamente limitada de nuestras colecciones y al ajuste biométrico individualizado, la asignación de una pieza numerada de Maison Vespera se realiza únicamente tras la aprobación de la solicitud formal por parte de nuestro departamento de Concierge en Ginebra.
+            </p>
+            <ul class="clausula__lista">
+              <li>Toda montura reservada se inscribe de forma nominal en el Libro de Registro de la Casa y no admite cesión a terceros antes de su entrega.</li>
+              <li>Las especificaciones de calibre, puente nasal, grabado personal y prescripción mineral quedan bloqueadas una vez iniciado el fresado del titanio u oro.</li>
+              <li>La entrega física se efectúa exclusivamente en mano dentro de nuestras boutiques o mediante mensajería blindada asegurada.</li>
+            </ul>
+          </section>
+
+          <section class="clausula">
+            <h2 class="clausula__titulo">2. Cláusulas de Depósito No Reembolsable</h2>
+            <p class="clausula__texto">
+              Para confirmar la asignación de un número de serie o iniciar el tallado personalizado de lentes minerales y monturas Bespoke, el cliente deberá abonar un depósito inicial equivalente al cuarenta por ciento del valor total de la pieza.
+            </p>
+            <p class="clausula__texto">
+              Dicho depósito tiene carácter estrictamente no reembolsable, cubriendo la adquisición dedicada de oro macizo de 18 quilates, bloques de cuerno natural y horas reservadas en el atelier de Sabae y Ginebra.
+            </p>
+          </section>
+
+          <section id="confidencialidad" class="clausula">
+            <h2 class="clausula__titulo">3. Acuerdos de Confidencialidad para Ediciones No Anunciadas</h2>
+            <p class="clausula__texto">
+              Los coleccionistas invitados a sesiones privadas para examinar prototipos experimentales, aleaciones inéditas o series únicas de alta joyería óptica quedan vinculados por un compromiso de absoluta confidencialidad.
+            </p>
+            <p class="clausula__texto">
+              Queda prohibida la captura fotográfica, reproducción técnica o divulgación pública de bocetos, calibraciones y precios de prelanzamiento hasta la comunicación oficial emitida por Maison Vespera.
+            </p>
+          </section>
+
+          <section id="garantia" class="clausula">
+            <h2 class="clausula__titulo">4. Garantía de por Vida sobre Montura y Bisagras</h2>
+            <p class="clausula__texto">
+              Maison Vespera extiende al titular original una garantía vitalicia sobre la integridad estructural del chasis de titanio, soldaduras en oro de 18 quilates y mecanismos de bisagra micrométrica ante cualquier defecto de manufactura o fatiga metálica.
+            </p>
+            <p class="clausula__texto">
+              Esta cobertura incluye un servicio anual de limpieza ultrasónica, recalibración anatómica del puente, reemplazo de terminales de cuero natural y verificación óptica sin costo en cualquiera de nuestros salones internacionales.
+            </p>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-pagina__grid">
+        <div>
+          <p class="pie-pagina__marca">Maison <span>Vespera</span></p>
+          <p class="pie-pagina__resumen">
+            Casa independiente de alta óptica consagrada a la creación de monturas irrepetibles y lentes minerales de precisión milimétrica.
+          </p>
         </div>
-    </header>
 
-    <main>
-        <section class="page-banner">
-            <div class="container">
-                <span class="section-subtitle">Marco Regulatorio del Club</span>
-                <h1>Estatutos y Términos de Membresía</h1>
-                <p>Normativa oficial que rige la admisión, privacidad y estándares de excelencia de Aurelius Athletic Club.</p>
-            </div>
-        </section>
-
-        <section class="section-padding">
-            <div class="container">
-                <article class="legal-document">
-                    <div class="legal-meta">
-                        Documento Oficial Ref. AAC-2026-CH &bull; Jurisdicción: Cantón de Ginebra, Suiza
-                    </div>
-
-                    <div class="legal-clause">
-                        <h2>Artículo I. Políticas de Reserva y Admisión Limitada</h2>
-                        <p>
-                            La membresía en Aurelius Athletic Club está estrictamente limitada a cincuenta (50) miembros activos por sede internacional. Toda solicitud de ingreso requiere la aprobación unánime del Comité de Admisiones y la superación de una evaluación biomecánica y médica inicial. La asignación de horarios de entrenamiento privado en sala se realiza mediante reserva nominativa con un mínimo de veinticuatro (24) horas de antelación para garantizar el uso exclusivo de las instalaciones.
-                        </p>
-                    </div>
-
-                    <div class="legal-clause">
-                        <h2>Artículo II. Cláusulas de Depósito No Reembolsable</h2>
-                        <p>
-                            Para asegurar un cupo dentro de los programas Sovereign Calisthenics, The Alpine Retreats o iniciar la fabricación de un Aurelius Private Sanctuary a medida, el solicitante deberá abonar un depósito de iniciación equivalente al cuarenta por ciento (40%) del valor total del programa seleccionado. Dicho depósito tiene carácter estrictamente no reembolsable, dado que cubre el bloqueo inmediato de disponibilidad en agenda, la asignación de personal médico dedicado y la adquisición de materias primas certificadas.
-                        </p>
-                    </div>
-
-                    <div class="legal-clause">
-                        <h2>Artículo III. Acuerdos de Confidencialidad (NDA) y Discreción</h2>
-                        <p>
-                            La privacidad absoluta constituye el valor fundamental de nuestra institución. Todos los miembros, invitados autorizados, entrenadores y personal técnico suscriben un Acuerdo de Confidencialidad Perpetuo (NDA). Queda terminantemente prohibido el uso de dispositivos de grabación fotográfica o audiovisual dentro de los santuarios, así como la divulgación de la identidad de otros socios o de los protocolos de entrenamiento patentados desarrollados por nuestro laboratorio biomecánico.
-                        </p>
-                    </div>
-
-                    <div class="legal-clause">
-                        <h2>Artículo IV. Garantía Estructural Vitalicia de Equipamiento</h2>
-                        <p>
-                            Todas las estructuras de calistenia, barras paralelas, anillas olímpicas y estaciones forjadas en titanio grado aeroespacial y madera de ébano adquiridas bajo la división Aurelius Private Sanctuary cuentan con una garantía estructural de por vida para el propietario original. Esta garantía cubre cualquier defecto de fundición, soldadura o fatiga de materiales, incluyendo una inspección anual preventiva realizada por nuestros ingenieros en la residencia del miembro.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="brand-logo">AURELIUS <span>CLUB</span></a>
-                    <p>
-                        La cúspide mundial de la calistenia, el control neuromuscular y la longevidad física. Privacidad absoluta y excelencia sin concesiones.
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="footer-heading">Navegación</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Inicio</a></li>
-                        <li><a href="about.html">Filosofía &amp; Santuario</a></li>
-                        <li><a href="contact.html">Concierge VIP</a></li>
-                        <li><a href="terms.html">Estatutos y Confidencialidad</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="footer-heading">Sedes &amp; Contacto</h4>
-                    <ul class="footer-links">
-                        <li>Mónaco &bull; Ginebra &bull; Dubái</li>
-                        <li>concierge@aureliusclub.mc</li>
-                        <li>Instagram: @AureliusAthletic</li>
-                        <li>Atención Exclusiva con Cita Previa</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 AURELIUS ATHLETIC CLUB. Todos los derechos reservados.</p>
-                <p><a href="terms.html">Política de Privacidad &amp; NDA</a></p>
-            </div>
+        <div>
+          <h3 class="pie-pagina__subtitulo">Navegación</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">La Casa</a></li>
+            <li><a href="contact.html">Boutiques VIP</a></li>
+            <li><a href="terms.html">Términos y Condiciones</a></li>
+          </ul>
         </div>
-    </footer>
 
+        <div>
+          <h3 class="pie-pagina__subtitulo">Marco Legal</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="terms.html#reserva">Política de Reserva</a></li>
+            <li><a href="terms.html#confidencialidad">Confidencialidad Bespoke</a></li>
+            <li><a href="terms.html#garantia">Garantía Vitalicia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="pie-pagina__subtitulo">Canales Privados</h3>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="contact.html" aria-label="Salón Privado en Mónaco">Salón Mónaco</a></li>
+            <li><a href="contact.html" aria-label="Salón Privado en Dubái">Salón Dubái</a></li>
+            <li><a href="contact.html" aria-label="Salón Privado en Ginebra">Salón Ginebra</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-pagina__inferior">
+        <p>&copy; 2026 Maison Vespera. Todos los derechos reservados.</p>
+        <p>Titanio · Oro 18K · Cristal Mineral</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
